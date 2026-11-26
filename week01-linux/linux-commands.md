@@ -36,3 +36,23 @@
 | 32 | Linux | `cat README.md` | README 내용 확인 | 실습 예정 |
 | 33 | Linux | `nano week01-linux/day01-ubuntu-setup.md` | 일자별 실습 문서 작성 | 실습 예정 |
 | 34 | Linux | `nano week01-linux/linux-commands.md` | 명령어 사전 작성 | 실습 예정 |
+
+## Git Commit, Remote and Push
+
+| Command | Description | Lab |
+|---|---|---|
+| `git add FILE` | 지정한 파일을 Staging Area에 등록 | Part 6 |
+| `git add .` | 현재 디렉터리 아래 변경사항 일괄 등록 | 참고 |
+| `git diff --cached --stat` | Staging Area 변경사항 요약 확인 | Part 6 |
+| `git diff --cached` | Commit 예정 변경사항 상세 확인 | Part 6 |
+| `git commit -m "MESSAGE"` | 메시지와 함께 변경 이력 저장 | Part 6 |
+| `git log --oneline` | Commit 이력 한 줄씩 조회 | Part 6 |
+| `git status` | Git 저장소 변경 상태 확인 | Part 6 |
+| `git remote -v` | 원격 저장소 및 주소 확인 | Part 7 |
+| `git remote add origin URL` | 원격 저장소 등록 | Part 7 |
+| `git remote set-url origin URL` | 기존 원격 저장소 주소 변경 | 참고 |
+| `git log --format=fuller` | Commit 작성자 및 시간 확인 | Part 8 |
+| `git log -p --all` | 전체 참조의 Commit 변경 내용 확인 | Part 8 |
+| `git push -u origin main` | 원격 저장소로 Commit 전송 및 추적 관계 설정 | Part 8 |
+| `git rev-parse HEAD` | 현재 로컬 Commit ID 확인 | Part 8 |
+| `git ls-remote origin refs/heads/main` | 원격 main Branch의 Commit ID 확인 | Part 8 |

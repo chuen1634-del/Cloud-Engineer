@@ -104,3 +104,48 @@ Hostname, 사용자 계정, 이메일, IP 주소 등 식별 가능한 정보는 
 - Git Commit: Pending
 - GitHub Push: Pending
 
+## 10. Lab 05 - Git Commit
+
+### Commands
+
+```bash
+git add README.md
+git add week01-linux/day01-ubuntu-setup.md
+git add week01-linux/linux-commands.md
+git diff --cached --stat
+git diff --cached
+git commit -m "docs: initialize cloud engineering lab and Ubuntu environment"
+git log --oneline
+git status
+```
+
+### Verified Result
+
+- Initial Commit: 4ffb0e5
+- Branch: main
+- Working Tree: Clean
+- Local Commit: Completed
+
+## 11. Lab 06 - Remote Repository
+
+### Commands
+
+```bash
+git remote add origin https://github.com/<GITHUB_USERNAME>/Cloud-Engineer.git
+git remote -v
+```
+
+### Verified Result
+
+- Remote Repository: Cloud-Engineer
+- Remote Name: origin
+- Fetch URL: Configured
+- Push URL: Configured
+
+Local Repository와 Remote Repository의 연결 정보를 정상적으로 설정하였다.
+
+## 12. Troubleshooting
+
+Linux Shell에 실행 결과를 명령어로 입력하여 발생한 오류를 해결하였다.
+
+상세 내용: [Troubleshooting Log](troubleshooting.md)

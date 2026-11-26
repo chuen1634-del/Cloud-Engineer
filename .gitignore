@@ -1,0 +1,31 @@
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+*.pem
+*.key
+*.pfx
+*.p12
+credentials.json
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+
+# Logs and temporary files
+*.log
+*.tmp
+*.swp
+
+# Raw evidence and private data
+private/
+raw-logs/
+screenshots/raw/
+
+# OS files
+.DS_Store
+Thumbs.db
