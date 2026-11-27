@@ -101,8 +101,8 @@ Hostname, 사용자 계정, 이메일, IP 주소 등 식별 가능한 정보는 
 - Package Management: Completed
 - Directory Setup: Completed
 - Git Initialization: Completed
-- Git Commit: Pending
-- GitHub Push: Pending
+- Git Commit: Completed
+- GitHub Push: Completed
 
 ## 10. Lab 05 - Git Commit
 
@@ -149,3 +149,60 @@ Local Repository와 Remote Repository의 연결 정보를 정상적으로 설정
 Linux Shell에 실행 결과를 명령어로 입력하여 발생한 오류를 해결하였다.
 
 상세 내용: [Troubleshooting Log](troubleshooting.md)
+
+## 13. Lab 07 - Git Merge and GitHub Push
+
+### Objective
+
+Local Repository와 Remote Repository의 변경 이력을 통합하고 GitHub에 실습 결과를 저장한다.
+
+### Commands
+
+```bash
+git fetch origin
+git log --oneline --graph --all
+git ls-tree -r --name-only origin/main
+git merge origin/main --allow-unrelated-histories
+git checkout --ours README.md
+git add README.md
+git commit -m "merge: integrate remote repository and resolve README conflict"
+git push -u origin main
+git status
+git rev-parse HEAD
+git ls-remote origin refs/heads/main
+```
+
+### Verified Results
+
+| Item | Result |
+|---|---|
+| Remote Repository | Cloud-Engineer |
+| Branch | main |
+| Merge Commit | 13c5703 |
+| Commit History | 4 commits preserved |
+| GitHub Push | Success |
+| Working Tree | Clean |
+| Local and Remote Commit | Matched |
+| Credential Rotation | Completed (user confirmed) |
+
+### Troubleshooting
+
+- Linux Shell command error
+- GitHub authentication failure
+- Non-fast-forward push rejection
+- README.md merge conflict
+- Credential exposure and rotation
+
+Details: [Troubleshooting Log](troubleshooting.md)
+
+## 14. Final Summary
+
+Windows 환경에서 WSL2 기반 Ubuntu Linux 실습 환경을 구축하였다.
+
+Linux 시스템 정보 확인, 패키지 관리, 디렉터리 구성, Git 버전 관리, 원격 저장소 연결 및 GitHub Push를 수행하였다.
+
+Git 인증 오류와 Commit 이력 충돌을 분석하고 기존 변경 이력을 보존하면서 문제를 해결하였다.
+
+Local 및 Remote Commit ID가 일치하는 것을 확인하여 첫 번째 GitHub Push를 검증하였다.
+
+**Day 01 Technical Lab Status: Completed**
