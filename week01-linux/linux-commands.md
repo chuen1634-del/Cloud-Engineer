@@ -136,3 +136,97 @@
 | 18 | `tree -a` | 숨김 파일을 포함한 계층 구조 조회 | 완료 |
 | 19 | `tree -d` | 디렉터리만 계층 구조로 조회 | 실습 안내 |
 | 20 | `tree -L 2` | 최대 2단계 깊이까지 계층 구조 조회 | 참고 |
+
+## 11. Day 03 - Linux File Operations
+
+### 11.1 File Creation and Identification
+
+| Command | Description | Status |
+|---|---|---|
+| `echo STRING` | 문자열 출력 | 완료 |
+| `echo STRING > FILE` | 출력 결과로 파일 내용 덮어쓰기 | 완료 |
+| `echo STRING >> FILE` | 기존 파일에 출력 결과 추가 | 완료 |
+| `file PATH` | 파일 유형 확인 | 완료 |
+| `ls -lh` | 읽기 쉬운 단위로 파일 상세 정보 출력 | 완료 |
+| `wc -l FILE` | 줄바꿈 문자 수 확인 | 완료 |
+| `wc -c FILE` | 파일 바이트 수 확인 | 완료 |
+
+### 11.2 File Copy and Integrity
+
+| Command | Description | Status |
+|---|---|---|
+| `cp SRC DEST` | 파일 복사 | 완료 |
+| `cp -p SRC DEST` | 접근 권한 및 시간 등 속성 보존 복사 | 완료 |
+| `cp -r SRC DEST` | 디렉터리 재귀 복사 | 완료 |
+| `cp -i SRC DEST` | 덮어쓰기 전 확인 | 개별 실행 미검증 |
+| `cp -n SRC DEST` | 기존 파일 덮어쓰기 방지 | 참고 |
+| `cp -a SRC DEST` | 속성 보존 및 재귀 복사 | 참고 |
+| `cp -ip SRC DEST` | 덮어쓰기 확인 및 속성 보존 복사 | 복구 실습 적용 |
+| `cp -ipv SRC DEST` | 속성 보존 복사, 확인 및 결과 출력 | 복구 실습 적용 |
+| `diff FILE1 FILE2` | 파일 내용 비교 | 실습 |
+| `diff -r DIR1 DIR2` | 디렉터리 재귀 비교 | 완료 |
+| `diff -u FILE1 FILE2` | Unified Diff 형식으로 비교 | 완료 |
+| `sha256sum FILE` | SHA-256 해시값 계산 | 완료 |
+| `echo $?` | 직전 명령어의 종료 상태 확인 | 완료 |
+| `stat -c '%n \| %a \| %y' PATH` | 이름, 숫자 권한 및 수정 시간 확인 | 완료 |
+
+### 11.3 File Move and Rename
+
+| Command | Description | Status |
+|---|---|---|
+| `mv SRC DEST` | 파일 및 디렉터리 이동·이름 변경 | 완료 |
+| `mv -i SRC DEST` | 이동 시 덮어쓰기 전 확인 | 최종 상태 확인 |
+| `mv -n SRC DEST` | 기존 파일 덮어쓰기 방지 | 참고 |
+| `mv -v SRC DEST` | 이동 결과 상세 출력 | 참고 |
+| `mv -T SRC DEST` | 목적지를 일반 대상으로 처리 | 참고 |
+| `mv -ivT SRC DEST` | 덮어쓰기 확인, 결과 출력 및 목적지 직접 지정 | 해결 결과 확인 |
+
+### 11.4 File and Directory Deletion
+
+| Command | Description | Status |
+|---|---|---|
+| `rm FILE` | 파일 삭제 | 참고 |
+| `rm -i FILE` | 삭제 전 사용자 확인 | 실습 안내 |
+| `rm -v FILE` | 삭제 결과 출력 | 실습 안내 |
+| `rm -iv FILE` | 삭제 전 확인 및 결과 출력 | 실습 안내 |
+| `rmdir DIR` | 빈 디렉터리 삭제 | 실습 안내 |
+| `rmdir -v DIR` | 빈 디렉터리 삭제 및 결과 출력 | 실습 안내 |
+| `rm -r DIR` | 하위 항목 재귀 삭제 | 참고 |
+| `rm -riv DIR` | 재귀 삭제, 사용자 확인 및 결과 출력 | 최종 상태 확인 |
+| `rm -f FILE` | 확인 없이 파일 삭제 | 참고 |
+| `rm -rf DIR` | 강제 재귀 삭제 | 참고·실행하지 않음 |
+
+### 11.5 Disk Usage Analysis
+
+| Command | Description | Status |
+|---|---|---|
+| `df -h` | 전체 파일시스템 용량 확인 | 실습 안내 |
+| `df -h PATH` | 지정 경로의 파일시스템 용량 확인 | 실습 안내 |
+| `df -hT PATH` | 파일시스템 용량 및 유형 확인 | 완료 |
+| `du -h PATH` | 읽기 쉬운 단위로 디스크 사용량 확인 | 완료 |
+| `du -sh PATH` | 대상 전체 디스크 사용량 확인 | 완료 |
+| `du -b FILE` | 논리적 파일 크기를 바이트 단위로 조회 | 완료 |
+| `du -h --max-depth=1 .` | 현재 및 하위 1단계 디렉터리 사용량 확인 | 완료 |
+| `stat -c '%s %b %B' FILE` | 논리적 크기, 할당 블록 수, 표시 단위 확인 | 완료 |
+| `sort -h` | 용량 단위를 고려한 정렬 | 실습 안내 |
+| `sort -hr` | 용량 단위 기준 내림차순 정렬 | 완료 |
+| `COMMAND1 \| COMMAND2` | 앞 명령어의 표준 출력을 다음 명령어에 전달 | 완료 |
+
+### 11.6 Configuration Validation
+
+| Command | Description | Status |
+|---|---|---|
+| `grep -n PATTERN FILE` | 패턴 검색 및 줄 번호 출력 | 완료 |
+| `grep -nE PATTERN FILE` | 확장 정규표현식 검색 | 완료 |
+| `grep -n '^SERVER_PORT=' FILE` | SERVER_PORT로 시작하는 설정값 검색 | 완료 |
+| `grep -nE '^SERVER_PORT=[0-9]+$' FILE` | 포트 설정의 숫자 형식 확인 | 완료 |
+
+### 11.7 Exit Status Reference
+
+| Exit Status | diff | grep |
+|---|---|---|
+| 0 | 차이 없음 | 검색 조건 일치 |
+| 1 | 차이 존재 | 검색 조건 불일치 |
+| 2 | 비교 오류 | 검색 오류 |
+
+Status는 전달받은 실제 실행 결과를 기준으로 구분하였다. 개별 실행 로그가 없는 명령어는 실습 안내, 최종 상태 확인 또는 참고로 분류하였다.

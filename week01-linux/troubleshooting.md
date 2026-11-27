@@ -90,3 +90,86 @@ nothing to commit, working tree clean
 - Force Push 없이 기존 Commit 이력을 보존한다.
 - Merge Conflict 해결 후 Git 상태를 검증한다.
 - 인증 정보 노출 시 즉시 폐기하거나 재생성한다.
+
+## TS-006: No Such File or Directory
+
+### Incident Information
+
+| Item | Description |
+|---|---|
+| Date | 2026-11-27 |
+| Lab | Week 01 - Day 03 |
+| Category | Linux Filesystem |
+| Severity | Low |
+| Status | Resolved |
+
+### Symptom
+
+```text
+cat: backup/archived-logs/application.log: No such file or directory
+```
+
+### Diagnosis
+
+`tree -a` 명령어를 통해 실제 파일 위치를 확인하였다.
+
+Requested Path:
+
+```text
+backup/archived-logs/application.log
+```
+
+Actual Path:
+
+```text
+backup/logs/application.log
+```
+
+파일은 삭제되지 않았으며 디렉터리 이름이 예상한 이름과 달랐다.
+
+### Root Cause
+
+실제 디렉터리 경로와 파일 조회 명령어에 지정한 경로의 불일치.
+
+디렉터리 이름 변경이 누락된 구체적인 원인은 확인되지 않았다.
+
+### Resolution Procedure
+
+```bash
+pwd
+ls -ld backup/logs
+cat backup/logs/application.log
+
+mv -ivT backup/logs backup/archived-logs
+
+tree -a
+cat backup/archived-logs/application.log
+```
+
+### Verified Result
+
+```text
+STATUS=success
+```
+
+| Verification | Result |
+|---|---|
+| Directory Rename | Confirmed |
+| File Accessibility | Success |
+| Directory Count | 7 |
+| File Count | 10 |
+| Data Loss | No loss observed in verified files |
+
+### Preventive Measures
+
+- 파일 조회 오류 발생 시 실제 경로부터 확인한다.
+- `pwd`, `ls`, `tree`를 활용하여 현재 상태를 파악한다.
+- `mv -v`를 이용하여 이름 변경 결과를 확인한다.
+- 목적지 디렉터리 존재 여부와 덮어쓰기 위험을 검토한다.
+- 변경 후 실제 파일 접근이 가능한지 재검증한다.
+
+### Key Learning
+
+오류 발생 시 전체 실습을 반복하지 않고 현재 상태와 목표 상태의 차이를 분석하여 필요한 부분만 수정한다.
+
+**Status: Resolved**
