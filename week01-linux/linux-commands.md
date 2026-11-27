@@ -109,3 +109,30 @@
 | `git grep -in -e "$(whoami)" -e "$(hostname)" HEAD` | 최신 Commit의 시스템 식별 정보 검색 | 완료 |
 | `git rev-parse HEAD` | 로컬 Commit ID 확인 | 완료 |
 | `git ls-remote origin refs/heads/main` | 원격 main Commit ID 조회 | 완료 |
+
+
+
+## 10. Day 02 - Linux Filesystem Fundamentals
+
+| No. | Command | Description | Status |
+|---|---|---|---|
+| 1 | `cd /` | 최상위 디렉터리로 이동 | 완료 |
+| 2 | `cd /var/log` | 절대 경로를 이용한 로그 디렉터리 이동 | 완료 |
+| 3 | `cd ..` | 상위 디렉터리로 이동 | 완료 |
+| 4 | `cd -` | 직전 작업 디렉터리로 이동 | 완료 |
+| 5 | `cd ./DIRECTORY` | 현재 경로를 기준으로 디렉터리 이동 | 완료 |
+| 6 | `ls -ld PATH` | 디렉터리 자체의 상세 정보 조회 | 완료 |
+| 7 | `ls -a` | 숨김 항목을 포함한 전체 목록 조회 | 완료 |
+| 8 | `ls -A` | 숨김 항목 포함, 현재·상위 디렉터리 항목 제외 | 실습 안내 |
+| 9 | `readlink PATH` | 심볼릭 링크에 저장된 대상 경로 확인 | 완료 |
+| 10 | `readlink -f PATH` | 심볼릭 링크를 해석한 절대 경로 확인 | 완료 |
+| 11 | `which COMMAND` | PATH에서 실행 파일 위치 검색 | 완료 |
+| 12 | `stat -c '%A %a %n' PATH` | 문자 권한, 숫자 권한, 파일 이름 조회 | 완료 |
+| 13 | `mkdir DIR1 DIR2` | 여러 디렉터리 동시 생성 | 완료 |
+| 14 | `touch FILE` | 빈 파일 생성 또는 기존 파일 시간 정보 갱신 | 완료 |
+| 15 | `tree --version` | tree 버전 확인 | 실습 안내 |
+| 16 | `sudo apt install tree` | tree 패키지 설치 | 조건부 |
+| 17 | `tree` | 파일 및 디렉터리 계층 구조 조회 | 실습 안내 |
+| 18 | `tree -a` | 숨김 파일을 포함한 계층 구조 조회 | 완료 |
+| 19 | `tree -d` | 디렉터리만 계층 구조로 조회 | 실습 안내 |
+| 20 | `tree -L 2` | 최대 2단계 깊이까지 계층 구조 조회 | 참고 |
