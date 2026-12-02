@@ -1,0 +1,11 @@
+      4 /api/inventory
+      3 /products
+      2 /login
+      2 /dashboard
+      2 /api/orders
+      2 /
+      1 /missing
+      1 /logout
+      1 /favicon.ico
+      1 /contact
+      1 /admin

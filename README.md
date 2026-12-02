@@ -40,3 +40,47 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 - 명령어의 목적과 실행 결과를 기록한다.
 - 오류 발생 시 원인과 해결 과정을 문서화한다.
 - 개인정보 및 회사 시스템 식별 정보는 공개하지 않는다.
+
+## Week 01 - Linux Fundamentals
+
+| Day | Topic | Status |
+|---|---|---|
+| Day 01 | WSL2 and Ubuntu Setup | Completed |
+| Day 02 | Linux Filesystem | Completed |
+| Day 03 | File Operations and Rollback | Completed |
+| Day 04 | Linux Log Analysis | Technical Lab Completed |
+| Day 05 | Users and Permissions | Planned |
+| Day 06 | Linux Integrated Lab | Planned |
+| Day 07 | Weekly Review | Planned |
+
+### Lab Documentation
+
+- [Day 04 - Linux Log Analysis](week01-linux/day04-log-analysis.md)
+- [Incident Analysis Report](week01-linux/labs/day04/sample-data/server/reports/incident-report.md)
+- [Reproducible Day 04 Lab](week01-linux/labs/day04/README.md)
+- [Linux Command Reference](week01-linux/linux-commands.md)
+- [Troubleshooting Records](week01-linux/troubleshooting.md)
+
+### Reproducible Lab Environment
+
+Day 04 includes synthetic lab data, a restoration script, and an integrity verification script.
+
+After cloning this repository on a new Ubuntu environment:
+
+`cd week01-linux/labs/day04`
+
+`bash setup.sh`
+
+`bash verify.sh`
+
+The default restored directory is:
+
+`~/linux-labs/day04-log-analysis/server`
+
+Existing lab directories are not overwritten.
+
+### Portfolio Scope
+
+This repository records hands-on infrastructure engineering training, including Linux administration, log analysis, configuration management, troubleshooting, and reproducible lab environments.
+
+All simulated incidents and synthetic data are distinguished from actual production operations.

@@ -230,3 +230,191 @@
 | 2 | 비교 오류 | 검색 오류 |
 
 Status는 전달받은 실제 실행 결과를 기준으로 구분하였다. 개별 실행 로그가 없는 명령어는 실습 안내, 최종 상태 확인 또는 참고로 분류하였다.
+
+## 12. Day 04 - Linux Log Analysis
+
+### 12.1 File Content Inspection
+
+| Command | Description |
+|---|---|
+| `cat -n FILE` | 모든 줄에 줄 번호 표시 |
+| `cat -b FILE` | 비어 있지 않은 줄에 번호 표시 |
+| `less FILE` | 페이지 단위 파일 탐색 |
+| `less -N FILE` | 줄 번호 포함 파일 탐색 |
+| `more FILE` | 페이지 단위 파일 조회 |
+| `head FILE` | 처음 10줄 출력 |
+| `head -n N FILE` | 처음 N줄 출력 |
+| `tail FILE` | 마지막 10줄 출력 |
+| `tail -n N FILE` | 마지막 N줄 출력 |
+| `head -n 10 FILE \| tail -n 5` | 6~10번째 줄 추출 |
+
+Heredoc: 여러 줄의 데이터를 한 번에 명령어 입력으로 전달하는 Shell 문법.
+
+### 12.2 Real-time Log Monitoring
+
+| Command | Description |
+|---|---|
+| `tail -f FILE` | 기존 파일의 추가 내용 추적 |
+| `tail -F FILE` | 파일 이름 기준 추적 및 재시도 |
+| `tail -n 0 -f FILE` | 새로 추가되는 내용만 추적 |
+| `ls -i FILE` | Inode 번호 확인 |
+| `ls -li FILE` | Inode 및 상세 파일 정보 확인 |
+| `Ctrl + C` | 실행 중인 작업에 SIGINT 전달 |
+
+### 12.3 Pattern Search
+
+| Command | Description |
+|---|---|
+| `grep -i PATTERN FILE` | 대소문자 구분 없이 검색 |
+| `grep -c PATTERN FILE` | 일치하는 줄 수 출력 |
+| `grep -v PATTERN FILE` | 일치하지 않는 줄 출력 |
+| `grep -vc PATTERN FILE` | 일치하지 않는 줄 수 출력 |
+| `grep -Ec PATTERN FILE` | 확장 정규표현식 일치 줄 수 |
+| `grep -F PATTERN FILE` | 일반 문자열 검색 |
+| `grep -Hn PATTERN FILE` | 파일명 및 줄 번호 포함 검색 |
+| `grep -A N PATTERN FILE` | 검색 결과 이후 N줄 포함 |
+| `grep -B N PATTERN FILE` | 검색 결과 이전 N줄 포함 |
+| `grep -C N PATTERN FILE` | 검색 결과 앞뒤 N줄 포함 |
+| `grep PATTERN FILE > OUTPUT` | 검색 결과 파일 저장 |
+
+### 12.4 Regular Expression
+
+| Pattern | Description |
+|---|---|
+| `^` | 줄 시작 |
+| `$` | 줄 끝 |
+| `.` | 임의의 문자 한 개 |
+| `[0-9]` | 숫자 한 자리 |
+| `[45]` | 4 또는 5 |
+| `*` | 앞 패턴 0회 이상 반복 |
+| `+` | 앞 패턴 1회 이상 반복 |
+| `{2}` | 앞 패턴 정확히 2회 반복 |
+| `{1,3}` | 앞 패턴 1~3회 반복 |
+| `\|` | 확장 정규표현식 OR |
+| `()` | 확장 정규표현식 그룹화 |
+| `\.` | 실제 마침표 문자 |
+
+### 12.5 File and Directory Search
+
+| Command | Description |
+|---|---|
+| `find PATH` | 지정 경로부터 재귀 검색 |
+| `find . -type f` | 일반 파일 검색 |
+| `find . -type d` | 디렉터리 검색 |
+| `find . -type l` | 심볼릭 링크 검색 |
+| `find . -name PATTERN` | 파일 이름 검색 |
+| `find . -iname PATTERN` | 대소문자 구분 없는 이름 검색 |
+| `find . -maxdepth N` | 검색 깊이 제한 |
+| `find . -size +1000c` | 1000바이트 초과 파일 검색 |
+| `find . -size -100c` | 100바이트 미만 파일 검색 |
+| `find . -empty` | 빈 파일 및 디렉터리 검색 |
+| `find . -mtime -1` | 최근 24시간 이내 수정 파일 검색 |
+| `find . -mmin -60` | 최근 60분 이내 수정 파일 검색 |
+| `find . -printf FORMAT` | 지정 형식으로 결과 출력 |
+| `find . -exec COMMAND {} \;` | 검색 결과별 명령어 실행 |
+| `-o` | OR 검색 조건 |
+| `!` | NOT 검색 조건 |
+
+### 12.6 Data Processing
+
+| Command | Description |
+|---|---|
+| `cut -d ' ' -f 6 FILE` | 공백 기준 여섯 번째 필드 추출 |
+| `cut -d ':' -f 3- FILE` | 세 번째 필드부터 마지막까지 추출 |
+| `sort` | 문자열 정렬 |
+| `sort -n` | 숫자 기준 정렬 |
+| `sort -r` | 역순 정렬 |
+| `sort -nr` | 숫자 기준 내림차순 정렬 |
+| `sort -k4,4nr` | 네 번째 필드 기준 숫자 내림차순 |
+| `sort -k1,1 -k2,2` | 첫 번째 및 두 번째 필드 순차 정렬 |
+| `uniq` | 인접 중복 줄 제거 |
+| `uniq -c` | 동일한 줄의 개수 집계 |
+| `uniq -d` | 중복된 줄의 대표값 출력 |
+| `uniq -u` | 한 번만 등장한 줄 출력 |
+| `printf` | 지정 형식으로 출력 |
+
+### 12.7 AWK
+
+| Expression | Description |
+|---|---|
+| `$0` | 현재 줄 전체 |
+| `$1` | 첫 번째 필드 |
+| `$NF` | 마지막 필드 |
+| `NF` | 현재 줄의 필드 수 |
+| `NR` | 처리한 전체 레코드 수 |
+| `awk '{print $6}' FILE` | 여섯 번째 필드 출력 |
+| `awk '$6 == 500' FILE` | 상태 코드 500 검색 |
+| `awk 'END {print NR}' FILE` | 전체 레코드 수 출력 |
+| `variable++` | 변수값 1 증가 |
+| `total+=value` | 변수 누적 합산 |
+| `sub(/ms$/, "", value)` | 문자열 끝의 ms 제거 |
+| `requests[$5]++` | 연관 배열 기반 요청 경로별 집계 |
+| `for (key in array)` | 연관 배열 순회 |
+
+### 12.8 File Editing and Masking
+
+| Command | Description |
+|---|---|
+| `sed 's/OLD/NEW/' FILE` | 각 줄의 첫 번째 일치 문자열 치환 |
+| `sed 's/OLD/NEW/g' FILE` | 각 줄의 모든 일치 문자열 치환 |
+| `sed -i` | 파일에 변경사항 적용 |
+| `sed -i.bak` | 백업 생성 후 파일 변경 |
+| `sed -e` | 여러 편집 명령 적용 |
+| `sed -E` | 확장 정규표현식 사용 |
+| `sed -n '1,5p' FILE` | 처음 5줄 출력 |
+| `sed -n '/ERROR/p' FILE` | ERROR 포함 줄 출력 |
+| `sed '/INFO/d' FILE` | INFO 포함 줄을 제외하고 출력 |
+| `sha256sum -c FILE` | 저장된 해시 기준 무결성 검증 |
+
+### 12.9 Shell Fundamentals
+
+- Pipe: 앞 명령어의 표준 출력을 다음 명령어로 전달.
+- Process Substitution: 명령어의 출력을 파일처럼 전달.
+- Command Group: 여러 명령어의 출력을 하나로 묶어 처리.
+- Line Continuation: 줄 끝 역슬래시를 이용한 명령어 연결.
+- PS2: 명령어 추가 입력을 기다리는 보조 프롬프트.
+
+### Verification Note
+
+위 목록은 Day 04에서 학습 및 안내한 명령어의 참조 사전이다.
+
+실제 검증 결과와 개별 실행 증빙의 확보 여부는 day04-log-analysis.md에 구분하여 기록한다.
+
+### 12.10 Shell Script and Reproducibility
+
+| Command | Description |
+|---|---|
+| `bash SCRIPT` | Bash 스크립트 실행 |
+| `bash -n SCRIPT` | 스크립트 실행 없이 문법 검사 |
+| `chmod +x FILE` | 실행 권한 부여 |
+| `set -euo pipefail` | 스크립트 오류 처리 강화 |
+| `mktemp -d` | 임시 디렉터리 생성 |
+| `cp -R SRC DEST` | 디렉터리 및 하위 파일 복사 |
+| `find . -type f -print0` | 파일 경로를 NULL 문자로 구분하여 출력 |
+| `sort -z` | NULL 문자로 구분된 데이터 정렬 |
+| `xargs -0 COMMAND` | NULL 구분 데이터를 명령어 인자로 전달 |
+| `sha256sum -c FILE` | 저장된 해시 기준 무결성 검사 |
+| `tee FILE` | 화면 출력과 파일 저장 동시 수행 |
+| `2>&1` | 표준 오류를 표준 출력으로 통합 |
+| `date +%F` | YYYY-MM-DD 형식 날짜 출력 |
+
+### 12.11 Git Staging and Verification
+
+| Command | Description |
+|---|---|
+| `git status --short` | Git 상태 간략 출력 |
+| `git status --ignored` | 제외된 파일 포함 상태 조회 |
+| `git check-ignore -v FILE` | 파일이 제외된 규칙 및 위치 확인 |
+| `git add -f FILE` | 지정된 제외 파일 강제 등록 |
+| `git ls-files` | Git Index 등록 파일 조회 |
+| `git diff --cached --stat` | Staging 변경사항 통계 |
+| `git diff --cached --check` | Staging 변경사항의 공백 오류 확인 |
+| `git diff --cached --name-only` | Staging 변경 파일명 조회 |
+| `git --no-pager diff --cached` | Pager 없이 Staging 변경사항 조회 |
+| `git checkout-index --all --prefix=PATH` | Git Index 내용을 지정 경로에 추출 |
+
+### Security Note
+
+git add -f는 검토 및 승인된 실습용 파일에만 제한적으로 사용한다.
+
+기존 보안 제외 정책을 우회하여 실제 업무 데이터나 인증 정보를 등록하지 않는다.

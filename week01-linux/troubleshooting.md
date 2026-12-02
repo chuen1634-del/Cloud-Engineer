@@ -173,3 +173,144 @@ STATUS=success
 오류 발생 시 전체 실습을 반복하지 않고 현재 상태와 목표 상태의 차이를 분석하여 필요한 부분만 수정한다.
 
 **Status: Resolved**
+
+## TS-007: Missing Analysis Output Files
+
+### Incident Information
+
+| Item | Description |
+|---|---|
+| Date | 2026-11-30 |
+| Lab | Week 01 - Day 04 |
+| Category | Linux File Operations |
+| Severity | Low |
+| Status | Resolved |
+
+### Symptom
+
+wc: 'reports/*.log': No such file or directory
+
+cat: reports/inventory-errors.log: No such file or directory
+
+### Diagnosis
+
+tree -a 명령어를 이용하여 디렉터리 구조를 확인하였다.
+
+reports 디렉터리는 존재하였으나 내부에 분석 결과 파일이 존재하지 않았다.
+
+원본 Access Log 20줄과 Error Log 10줄은 정상적으로 유지되었다.
+
+### Root Cause
+
+조회 대상 분석 결과 파일 부재.
+
+파일 생성 단계가 최초에 누락된 구체적인 이유는 확인되지 않았다.
+
+### Resolution
+
+grep 검색 결과를 출력 리다이렉션으로 저장하여 다음 파일을 생성하였다.
+
+- reports/http-5xx.log
+- reports/error-events.log
+- reports/inventory-errors.log
+
+### Verified Results
+
+| File | Lines |
+|---|---:|
+| http-5xx.log | 4 |
+| error-events.log | 4 |
+| inventory-errors.log | 3 |
+| Total | 11 |
+
+분석 결과 파일 3개가 생성되었으며 재고관리 API 오류 3건의 내용을 정상적으로 조회하였다.
+
+원본 로그의 줄 수는 변경되지 않았다.
+
+### Preventive Measures
+
+- 결과 파일 생성 단계와 검증 단계를 구분한다.
+- 리다이렉션 실행 후 파일 존재 여부를 확인한다.
+- wc 및 cat을 이용해 생성 파일의 내용과 줄 수를 검증한다.
+- 오류 발생 시 전체 환경을 재구축하기 전에 실제 파일 상태를 확인한다.
+
+### Key Learning
+
+동일한 No such file or directory 오류라도 파일의 경로 불일치와 파일 자체의 부재를 구분해야 한다.
+
+**Status: Resolved**
+
+## TS-008: Synthetic Log Files Excluded from Git Staging
+
+### Incident Information
+
+| Item | Description |
+|---|---|
+| Date | 2026-12-02 |
+| Lab | Week 01 - Day 04 |
+| Category | Git / Version Control |
+| Severity | Medium |
+| Status | Resolved |
+
+### Symptom
+
+Git Staging contained 23 files instead of the expected 32 files.
+
+Only 15 of the 24 sample files were registered.
+
+Nine synthetic log files were excluded.
+
+### Diagnosis
+
+The following commands were used:
+
+- git status --short --ignored
+- git check-ignore -v
+- git diff --cached --name-only
+- git ls-files
+
+The excluded files were displayed with the ignored status.
+
+### Root Cause
+
+The existing *.log rule on line 20 of .gitignore excluded synthetic log files from Git Staging.
+
+Git was operating according to its configured ignore policy.
+
+### Resolution
+
+Only the nine reviewed synthetic log files were registered using git add -f with explicitly specified file paths.
+
+The original .gitignore configuration was preserved.
+
+### Verified Results
+
+| Item | Before | After |
+|---|---:|---:|
+| Staged Files | 23 | 32 |
+| Sample Files | 15 | 24 |
+| Missing Sample Files | 9 | 0 |
+
+### Post-Resolution Verification
+
+- Exported tracked files using git checkout-index.
+- Verified setup.sh and verify.sh syntax.
+- Verified all 24 sample files using SHA-256.
+- Confirmed overwrite protection with exit status 1.
+- Confirmed data preservation with exit status 0.
+
+### Preventive Measures
+
+- Review ignored files before committing.
+- Compare expected and staged file counts.
+- Inspect the rules responsible for excluded files.
+- Avoid forcing all ignored files into Git.
+- Perform restoration tests using Git Index contents rather than only local working files.
+
+### Key Learning
+
+Successful local execution does not guarantee that all required files are included in a Git repository.
+
+Repository completeness must be verified separately.
+
+**Status: Resolved**

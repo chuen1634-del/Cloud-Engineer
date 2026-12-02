@@ -1,0 +1,5 @@
+logs/error.log:3:2026-11-30 09:02:12 ERROR Database connection timeout
+logs/error.log:4:2026-11-30 09:02:18 ERROR Database connection timeout
+logs/live-error.log.1:3:2026-11-30 09:02:12 ERROR Database connection timeout
+logs/live-error.log.1:4:2026-11-30 09:02:18 ERROR Database connection timeout
+logs/live-error.log.1:12:2026-11-30 09:10:05 ERROR Database connection timeout

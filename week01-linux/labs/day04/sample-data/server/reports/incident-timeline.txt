@@ -1,0 +1,8 @@
+2026-11-30 09:02:12 192.0.2.14 GET /api/inventory 500 850ms
+2026-11-30 09:02:12 ERROR Database connection timeout
+2026-11-30 09:02:18 192.0.2.14 GET /api/inventory 500 920ms
+2026-11-30 09:02:18 ERROR Database connection timeout
+2026-11-30 09:04:05 192.0.2.14 GET /api/inventory 503 1500ms
+2026-11-30 09:04:05 ERROR Upstream service unavailable
+2026-11-30 09:06:03 192.0.2.14 GET /api/inventory 200 190ms
+2026-11-30 09:06:03 INFO Database connection restored

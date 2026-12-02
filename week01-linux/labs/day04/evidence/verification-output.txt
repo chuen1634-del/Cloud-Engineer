@@ -1,0 +1,121 @@
+=== Day 04 Reproducibility Test ===
+Test Date: 2026-12-02
+
+=== TEST 01: Git Staging ===
+32
+24
+
+=== TEST 02: Script Syntax ===
+Setup Syntax Exit Code: 0
+Verify Syntax Exit Code: 0
+
+=== TEST 03: Fresh Lab Restoration ===
+=== Day 04 Lab Setup ===
+Verifying sample data...
+./backup/app.conf.before-timeout: OK
+./backup/app.conf.original: OK
+./config/app.conf: OK
+./logs/access.log: OK
+./logs/error.log: OK
+./logs/live-error.log: OK
+./logs/live-error.log.1: OK
+./logs/live-error.log.2: OK
+./reports/access-masked.log: OK
+./reports/analysis-summary.txt: OK
+./reports/api-error-rate.txt: OK
+./reports/api-request-summary.txt: OK
+./reports/config-changes.diff: OK
+./reports/database-search.log: OK
+./reports/database-unique-errors.txt: OK
+./reports/error-events.log: OK
+./reports/http-5xx.log: OK
+./reports/http-status-summary.txt: OK
+./reports/incident-report.md: OK
+./reports/incident-timeline.txt: OK
+./reports/inventory-errors.log: OK
+./reports/ip-request-summary.txt: OK
+./reports/slow-requests.log: OK
+./reports/source-checksums.sha256: OK
+Lab setup completed.
+Lab directory: /tmp/tmp.4elqUAn2MT/restored-server
+Restoration Exit Code: 0
+=== Day 04 Lab Verification ===
+[1/4] Verifying file integrity...
+./backup/app.conf.before-timeout: OK
+./backup/app.conf.original: OK
+./config/app.conf: OK
+./logs/access.log: OK
+./logs/error.log: OK
+./logs/live-error.log: OK
+./logs/live-error.log.1: OK
+./logs/live-error.log.2: OK
+./reports/access-masked.log: OK
+./reports/analysis-summary.txt: OK
+./reports/api-error-rate.txt: OK
+./reports/api-request-summary.txt: OK
+./reports/config-changes.diff: OK
+./reports/database-search.log: OK
+./reports/database-unique-errors.txt: OK
+./reports/error-events.log: OK
+./reports/http-5xx.log: OK
+./reports/http-status-summary.txt: OK
+./reports/incident-report.md: OK
+./reports/incident-timeline.txt: OK
+./reports/inventory-errors.log: OK
+./reports/ip-request-summary.txt: OK
+./reports/slow-requests.log: OK
+./reports/source-checksums.sha256: OK
+[2/4] Verifying file counts...
+Files: 24
+Reports: 16
+[3/4] Verifying source logs...
+logs/access.log: OK
+logs/error.log: OK
+[4/4] Verifying analysis results...
+All checks passed.
+Day 04 lab verification completed.
+Verification Exit Code: 0
+
+=== TEST 04: Overwrite Protection ===
+=== Day 04 Lab Setup ===
+ERROR: Target already exists.
+Existing files will not be overwritten.
+Overwrite Protection Exit Code: 1
+
+=== TEST 05: Data Preservation ===
+=== Day 04 Lab Verification ===
+[1/4] Verifying file integrity...
+./backup/app.conf.before-timeout: OK
+./backup/app.conf.original: OK
+./config/app.conf: OK
+./logs/access.log: OK
+./logs/error.log: OK
+./logs/live-error.log: OK
+./logs/live-error.log.1: OK
+./logs/live-error.log.2: OK
+./reports/access-masked.log: OK
+./reports/analysis-summary.txt: OK
+./reports/api-error-rate.txt: OK
+./reports/api-request-summary.txt: OK
+./reports/config-changes.diff: OK
+./reports/database-search.log: OK
+./reports/database-unique-errors.txt: OK
+./reports/error-events.log: OK
+./reports/http-5xx.log: OK
+./reports/http-status-summary.txt: OK
+./reports/incident-report.md: OK
+./reports/incident-timeline.txt: OK
+./reports/inventory-errors.log: OK
+./reports/ip-request-summary.txt: OK
+./reports/slow-requests.log: OK
+./reports/source-checksums.sha256: OK
+[2/4] Verifying file counts...
+Files: 24
+Reports: 16
+[3/4] Verifying source logs...
+logs/access.log: OK
+logs/error.log: OK
+[4/4] Verifying analysis results...
+All checks passed.
+Day 04 lab verification completed.
+Final Verification Exit Code: 0

@@ -1,0 +1,12 @@
+=== Web Server Analysis ===
+Total requests: 20
+Successful requests: 13
+Client errors: 3
+Server errors: 4
+Success rate: 65.00%
+Server error rate: 20.00%
+Average latency: 295.50 ms
+5xx average latency: 1012.50 ms
+Inventory requests: 4
+Inventory errors: 3
+Inventory error rate: 75.00%
