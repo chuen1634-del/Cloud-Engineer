@@ -1,0 +1,34 @@
+# file: app/inventory-app.sh
+# owner: labdev
+# group: labdevelopers
+user::rwx
+group::r-x
+group:laboperators:r-x
+mask::r-x
+other::---
+
+# file: config/server.conf
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+group:labdevelopers:r--
+mask::r--
+other::---
+
+# file: data/inventory.csv
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+group:labdevelopers:r--
+mask::r--
+other::---
+
+# file: logs/application.log
+# owner: labops
+# group: labshared
+user::rw-
+group::r--
+other::---
+

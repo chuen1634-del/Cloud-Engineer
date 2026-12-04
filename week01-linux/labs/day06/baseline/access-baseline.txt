@@ -1,0 +1,12 @@
+labdev     | app/inventory-app.sh     | rwx
+labdev     | config/server.conf       | r--
+labdev     | data/inventory.csv       | r--
+labdev     | logs/application.log     | r--
+labops     | app/inventory-app.sh     | r-x
+labops     | config/server.conf       | rw-
+labops     | data/inventory.csv       | rw-
+labops     | logs/application.log     | rw-
+labaudit   | app/inventory-app.sh     | ---
+labaudit   | config/server.conf       | ---
+labaudit   | data/inventory.csv       | ---
+labaudit   | logs/application.log     | r--
