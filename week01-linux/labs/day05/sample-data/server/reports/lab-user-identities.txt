@@ -1,0 +1,3 @@
+uid=1001(labdev) gid=1001(labdevelopers) groups=1001(labdevelopers),1004(labshared)
+uid=1002(labops) gid=1002(laboperators) groups=1002(laboperators),1004(labshared)
+uid=1003(labaudit) gid=1003(labauditors) groups=1003(labauditors),1004(labshared)

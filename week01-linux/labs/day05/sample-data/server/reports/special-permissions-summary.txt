@@ -1,0 +1,31 @@
+=== UMASK TEST ===
+drwxr-xr-x | 755 | special/umask-demo/dir-0022
+drwxr-x--- | 750 | special/umask-demo/dir-0027
+drwx------ | 700 | special/umask-demo/dir-0077
+-rw-r--r-- | 644 | special/umask-demo/file-0022.txt
+-rw-r----- | 640 | special/umask-demo/file-0027.txt
+-rw------- | 600 | special/umask-demo/file-0077.txt
+
+=== SETUID INSPECTION ===
+-rwsr-xr-x | 4755 | root | root | /usr/bin/passwd
+
+=== SETGID TEST ===
+drwxrws--- | 2770 | labshared | special/shared
+644 | labdev | labdevelopers | special/shared/dev-before.txt
+644 | labops | laboperators | special/shared/ops-before.txt
+644 | labdev | labshared | special/shared/dev-after.txt
+644 | labops | labshared | special/shared/ops-after.txt
+
+=== STICKY BIT TEST ===
+=== STICKY BIT PERMISSION ===
+drwxrwx--T | 1770 | special/dropbox
+=== USER EXECUTION PRECHECK ===
+=== PROTECTED FILE PRECHECK ===
+644 | labdev | labdevelopers | special/dropbox/dev-protected.txt
+=== NON-OWNER DELETE TEST ===
+rm: cannot remove 'special/dropbox/dev-protected.txt': Operation not permitted
+Non-owner Delete Exit Code: 1
+Protected File Exists Exit Code: 0
+=== OWNER DELETE TEST ===
+Owner Delete Exit Code: 0
+Owner File Removed Exit Code: 0

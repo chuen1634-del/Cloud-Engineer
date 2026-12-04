@@ -1,0 +1,4 @@
+USER         READ     WRITE    EXECUTE 
+labdev       ALLOWED  DENIED   DENIED  
+labops       ALLOWED  DENIED   DENIED  
+labaudit     ALLOWED  DENIED   DENIED  

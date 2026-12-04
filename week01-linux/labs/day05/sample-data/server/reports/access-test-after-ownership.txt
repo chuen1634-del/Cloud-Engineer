@@ -1,0 +1,13 @@
+USER         FILE                     READ     WRITE    EXECUTE 
+labdev       config/server.conf       ALLOWED  DENIED   DENIED  
+labdev       app/start.sh             ALLOWED  ALLOWED  ALLOWED 
+labdev       logs/application.log     ALLOWED  DENIED   DENIED  
+labdev       data/inventory.csv       ALLOWED  DENIED   DENIED  
+labops       config/server.conf       ALLOWED  ALLOWED  DENIED  
+labops       app/start.sh             ALLOWED  DENIED   ALLOWED 
+labops       logs/application.log     ALLOWED  DENIED   DENIED  
+labops       data/inventory.csv       ALLOWED  ALLOWED  DENIED  
+labaudit     config/server.conf       DENIED   DENIED   DENIED  
+labaudit     app/start.sh             DENIED   DENIED   DENIED  
+labaudit     logs/application.log     ALLOWED  DENIED   DENIED  
+labaudit     data/inventory.csv       DENIED   DENIED   DENIED  

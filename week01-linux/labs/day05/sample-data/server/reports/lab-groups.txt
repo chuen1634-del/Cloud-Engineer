@@ -1,0 +1,4 @@
+labdevelopers:x:1001:
+laboperators:x:1002:
+labauditors:x:1003:
+labshared:x:1004:labdev,labops,labaudit

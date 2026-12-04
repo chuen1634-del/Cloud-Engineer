@@ -1,0 +1,433 @@
+# file: .
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: reports
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: reports/lab-user-identities.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-final.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/ownership-changes.diff
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-baseline.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/lab-users.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/special-permissions-summary.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/access-test-after-ownership.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-incident-report.md
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/access-test-baseline.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-changes.diff
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-after-chown.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/source-checksums.sha256
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/access-test-after-chmod.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/setgid-test.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/permission-after-chmod.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/umask-test.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/incident-recovery-test.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/acl-final.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/setuid-inspection.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/sticky-bit-test.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: reports/lab-groups.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: data
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: data/inventory.csv
+# owner: labops
+# group: laboperators
+user::rw-
+group::rw-
+group:labdevelopers:r--
+mask::rw-
+other::---
+
+# file: incidents
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: incidents/shared
+# owner: [LOCAL_USER]
+# group: labshared
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+
+# file: incidents/shared/before.txt
+# owner: labdev
+# group: labdevelopers
+user::rw-
+group::r--
+other::r--
+
+# file: incidents/shared/after.txt
+# owner: labdev
+# group: labshared
+user::rw-
+group::r--
+other::r--
+
+# file: incidents/execution
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: incidents/execution/start.sh
+# owner: labdev
+# group: labdevelopers
+user::rwx
+group::r--
+other::---
+
+# file: incidents/acl
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: incidents/acl/server.conf
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+group:labdevelopers:r--
+mask::r--
+other::---
+
+# file: incidents/path
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::---
+group:laboperators:--x
+mask::--x
+other::---
+
+# file: incidents/path/server.conf
+# owner: root
+# group: root
+user::rw-
+group::r--
+other::r--
+
+# file: incidents/ownership
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: incidents/ownership/server.conf
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+other::---
+
+# file: backup
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::---
+other::---
+
+# file: backup/permission-demo.conf
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::---
+other::---
+
+# file: config
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: config/server.conf
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+group:labdevelopers:r--
+mask::r--
+other::---
+
+# file: logs
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: logs/application.log
+# owner: [LOCAL_USER]
+# group: labshared
+user::rw-
+group::r--
+other::---
+
+# file: special
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: special/shared
+# owner: [LOCAL_USER]
+# group: labshared
+# flags: -s-
+user::rwx
+group::rwx
+other::---
+
+# file: special/shared/ops-before.txt
+# owner: labops
+# group: laboperators
+user::rw-
+group::r--
+other::r--
+
+# file: special/shared/dev-after.txt
+# owner: labdev
+# group: labshared
+user::rw-
+group::r--
+other::r--
+
+# file: special/shared/ops-after.txt
+# owner: labops
+# group: labshared
+user::rw-
+group::r--
+other::r--
+
+# file: special/shared/dev-before.txt
+# owner: labdev
+# group: labdevelopers
+user::rw-
+group::r--
+other::r--
+
+# file: special/umask-demo
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: special/umask-demo/file-0077.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::---
+other::---
+
+# file: special/umask-demo/file-0022.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::r--
+
+# file: special/umask-demo/dir-0027
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::---
+
+# file: special/umask-demo/file-0027.txt
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rw-
+group::r--
+other::---
+
+# file: special/umask-demo/dir-0022
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: special/umask-demo/dir-0077
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::---
+other::---
+
+# file: special/dropbox
+# owner: [LOCAL_USER]
+# group: labshared
+# flags: --t
+user::rwx
+group::rwx
+other::---
+
+# file: special/dropbox/dev-protected.txt
+# owner: labdev
+# group: labdevelopers
+user::rw-
+group::r--
+other::r--
+
+# file: app
+# owner: [LOCAL_USER]
+# group: [LOCAL_GROUP]
+user::rwx
+group::r-x
+other::r-x
+
+# file: app/start.sh
+# owner: labdev
+# group: labdevelopers
+user::rwx
+group::r-x
+group:laboperators:r-x
+mask::r-x
+other::---
+

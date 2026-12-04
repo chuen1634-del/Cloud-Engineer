@@ -1,0 +1,5 @@
+drwxrws--- | 2770 | labshared | special/shared
+644 | labdev | labdevelopers | special/shared/dev-before.txt
+644 | labops | laboperators | special/shared/ops-before.txt
+644 | labdev | labshared | special/shared/dev-after.txt
+644 | labops | labshared | special/shared/ops-after.txt

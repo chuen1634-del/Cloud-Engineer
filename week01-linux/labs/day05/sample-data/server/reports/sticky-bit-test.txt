@@ -1,0 +1,12 @@
+=== STICKY BIT PERMISSION ===
+drwxrwx--T | 1770 | special/dropbox
+=== USER EXECUTION PRECHECK ===
+=== PROTECTED FILE PRECHECK ===
+644 | labdev | labdevelopers | special/dropbox/dev-protected.txt
+=== NON-OWNER DELETE TEST ===
+rm: cannot remove 'special/dropbox/dev-protected.txt': Operation not permitted
+Non-owner Delete Exit Code: 1
+Protected File Exists Exit Code: 0
+=== OWNER DELETE TEST ===
+Owner Delete Exit Code: 0
+Owner File Removed Exit Code: 0

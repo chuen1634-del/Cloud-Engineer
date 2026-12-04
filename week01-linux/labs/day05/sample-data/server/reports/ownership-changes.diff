@@ -1,0 +1,11 @@
+--- reports/permission-after-chmod.txt	2026-12-03 10:39:20.177888612 +0900
++++ reports/permission-after-chown.txt	2026-12-03 10:51:12.026637027 +0900
+@@ -1,4 +1,4 @@
+--rw-r----- | 640 | 1000 | 1000 | config/server.conf
+--rwxr-x--- | 750 | 1000 | 1000 | app/start.sh
+--rw-r----- | 640 | 1000 | 1000 | logs/application.log
+--rw-rw---- | 660 | 1000 | 1000 | data/inventory.csv
++-rw-r----- | 640 | 1002 | 1002 | config/server.conf
++-rwxr-x--- | 750 | 1001 | 1001 | app/start.sh
++-rw-r----- | 640 | 1000 | 1004 | logs/application.log
++-rw-rw---- | 660 | 1002 | 1002 | data/inventory.csv

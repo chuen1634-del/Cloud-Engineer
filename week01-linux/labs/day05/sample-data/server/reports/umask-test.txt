@@ -1,0 +1,6 @@
+drwxr-xr-x | 755 | special/umask-demo/dir-0022
+drwxr-x--- | 750 | special/umask-demo/dir-0027
+drwx------ | 700 | special/umask-demo/dir-0077
+-rw-r--r-- | 644 | special/umask-demo/file-0022.txt
+-rw-r----- | 640 | special/umask-demo/file-0027.txt
+-rw------- | 600 | special/umask-demo/file-0077.txt

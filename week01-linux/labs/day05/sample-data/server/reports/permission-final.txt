@@ -1,0 +1,4 @@
+-rw-r----- | 640 | 1002 | 1002 | config/server.conf
+-rwxr-x--- | 750 | 1001 | 1001 | app/start.sh
+-rw-r----- | 640 | 1000 | 1004 | logs/application.log
+-rw-rw---- | 660 | 1002 | 1002 | data/inventory.csv
