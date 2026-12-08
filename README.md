@@ -18,7 +18,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 
 | Week | Topic | Status |
 |---|---|---|
-| 01 | Linux Fundamentals | In Progress |
+| 01 | Linux Fundamentals | Completed |
 | 02 | Network Fundamentals | Pending |
 | 03 | Linux Server | Pending |
 | 04 | Azure Infrastructure | Pending |
@@ -53,7 +53,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | Day 04 | Linux 로그 분석 | 완료 |
 | Day 05 | 사용자 및 접근 권한 관리 | 실습 및 복원 검증 완료 |
 | Day 06 | Linux 통합 실습 및 운영 자동화 | 실습 및 재현성 검증 완료 |
-| Day 07 | 주간 학습 복습 및 정리 | 예정 |
+| Day 07 | 주간 학습 복습 및 정리 | 완료 |
 
 ### 2. 주요 실습 성과
 
@@ -92,6 +92,10 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 - [Health Check 사용 가이드](week01-linux/labs/day06/health-check-guide.md)
 - [Health Check 검증 결과](week01-linux/labs/day06/evidence/health-check-results.md)
 - [환경 재현성 검증 결과](week01-linux/labs/day06/evidence/reproducibility-results.md)
+
+#### Day 07 - Linux 핵심 복습
+
+- [핵심 명령어 복습 및 독립 실습](week01-linux/day07-review.md)
 
 #### 공통 학습 자료
 
