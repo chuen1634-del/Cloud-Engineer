@@ -19,7 +19,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | Week | Topic | Status |
 |---|---|---|
 | 01 | Linux Fundamentals | Completed |
-| 02 | Network Fundamentals | In Progress |
+| 02 | Network Fundamentals | Completed |
 | 03 | Linux Server | Pending |
 | 04 | Azure Infrastructure | Pending |
 | 05 | Web Server | Pending |
@@ -214,7 +214,7 @@ bash verify.sh "$RESTORE_TARGET"
 | 04 | DNS | 완료 |
 | 05 | Routing 및 NAT | 완료 |
 | 06 | Network Troubleshooting | 완료 |
-| 07 | 핵심 복습 및 독립 실습 | 예정 |
+| 07 | 핵심 복습 및 독립 실습 | 완료 |
 
 ### 학습 자료
 
@@ -224,4 +224,5 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day 04 - DNS](week02-network/day04-dns.md)
 - [Day 05 - Routing 및 NAT](week02-network/day05-routing-nat.md)
 - [Day 06 - Network Troubleshooting](week02-network/day06-network-troubleshooting.md)
+- [Day 07 - Network 핵심 복습 및 독립 실습](week02-network/day07-review.md)
 - [Network 누적 명령어 사전](week02-network/network-commands.md)
