@@ -1,0 +1,11 @@
+{
+  "server": "inventory-server",
+  "status": "running",
+  "inventory": [
+    {"id": "P001", "quantity": 100},
+    {"id": "P002", "quantity": 200},
+    {"id": "P003", "quantity": 150},
+    {"id": "P004", "quantity": 80},
+    {"id": "P005", "quantity": 120}
+  ]
+}

@@ -66,3 +66,85 @@
 | disabled | 직접적인 자동 시작 설정 없음 |
 | static | 일반적인 enable 대상이 아닌 Unit |
 | masked | Unit 시작이 차단된 상태 |
+
+## Day 02. Package Management
+
+### 1. 패키지 관리 도구 및 Repository
+
+| 명령어 | 설명 |
+|---|---|
+| apt --version | APT 버전 확인 |
+| dpkg --version | dpkg 버전 확인 |
+| dpkg --print-architecture | 패키지 아키텍처 확인 |
+| ls -l /etc/apt/sources.list.d/ | 저장소 설정 파일 조회 |
+| cat /etc/apt/sources.list.d/ubuntu.sources | Ubuntu 저장소 설정 확인 |
+
+### 2. APT 패키지 관리
+
+| 명령어 | 설명 |
+|---|---|
+| sudo apt update | 패키지 목록 갱신 |
+| sudo apt upgrade | 설치된 패키지 업데이트 |
+| apt list --upgradable | 업데이트 가능 패키지 조회 |
+| apt search PACKAGE | 패키지 검색 |
+| apt show PACKAGE | 패키지 상세 정보 조회 |
+| apt policy PACKAGE | 설치 및 후보 버전 조회 |
+| apt depends PACKAGE | 직접 의존성 조회 |
+| sudo apt install PACKAGE | 패키지 설치 |
+| sudo apt remove PACKAGE | 패키지 제거 |
+| sudo apt purge PACKAGE | 패키지 및 관련 설정 제거 |
+| sudo apt autoremove | 불필요한 자동 설치 의존성 제거 |
+
+### 3. 설치 및 삭제 시뮬레이션
+
+| 명령어 | 설명 |
+|---|---|
+| apt -s install PACKAGE | 설치 영향도 사전 확인 |
+| apt -s remove PACKAGE | 삭제 영향도 사전 확인 |
+| apt -s purge PACKAGE | 설정 포함 삭제 사전 확인 |
+| apt -s autoremove | 불필요한 의존성 제거 사전 확인 |
+
+### 4. dpkg 설치 상태 관리
+
+| 명령어 | 설명 |
+|---|---|
+| dpkg -l PACKAGE | 설치 상태 및 버전 조회 |
+| dpkg -L PACKAGE | 패키지가 설치한 파일 조회 |
+| dpkg -S FILE | 파일의 소속 패키지 검색 |
+| command -v COMMAND | 명령어 실행 경로 확인 |
+
+### 5. 주요 패키지 상태
+
+| 상태 | 의미 |
+|---|---|
+| ii | 정상 설치 상태 |
+| rc | 제거 후 설정 파일 잔존 |
+| iU | 패키지 압축 해제 후 설정 미완료 |
+| iF | 패키지 설정 미완료 상태 |
+
+### 6. jq JSON 데이터 처리
+
+| 명령어 | 설명 |
+|---|---|
+| `jq '.' inventory.json` | JSON 전체 조회 |
+| `jq '.status' inventory.json` | 특정 필드 조회 |
+| `jq '.inventory \| length' inventory.json` | 배열 항목 수 계산 |
+| `jq '[.inventory[].quantity] \| add' inventory.json` | 재고 수량 합계 계산 |
+| `jq '.inventory[] \| select(.quantity >= 150)' inventory.json` | 조건에 맞는 항목 조회 |
+
+### 7. 패키지 로그 관리
+
+| 로그 파일 | 설명 |
+|---|---|
+| /var/log/apt/history.log | APT 작업 이력 |
+| /var/log/dpkg.log | 패키지 설치 및 상태 변경 이력 |
+
+### 8. 주요 옵션
+
+| 옵션 | 의미 |
+|---|---|
+| -s | 실제 변경 없이 시뮬레이션 |
+| -y | 확인 질문에 자동 동의 |
+| -l | dpkg 패키지 상태 조회 |
+| -L | dpkg 설치 파일 목록 조회 |
+| -S | dpkg 파일 소속 패키지 검색 |

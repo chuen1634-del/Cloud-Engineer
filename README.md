@@ -233,7 +233,7 @@ bash verify.sh "$RESTORE_TARGET"
 | Day | 학습 주제 | 상태 |
 |---|---|---|
 | 01 | Linux Server Architecture | 완료 |
-| 02 | Package Management | 예정 |
+| 02 | Package Management | 완료 |
 | 03 | Systemd & Service | 예정 |
 | 04 | Server Configuration | 예정 |
 | 05 | Server Logging | 예정 |
@@ -243,4 +243,5 @@ bash verify.sh "$RESTORE_TARGET"
 ### 학습 자료
 
 - [Day 01 - Linux Server Architecture](week03-linux-server/day01-server-architecture.md)
+- [Day 02 - Package Management](week03-linux-server/day02-package-management.md)
 - [Server Command Reference](week03-linux-server/server-commands.md)
