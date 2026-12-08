@@ -307,3 +307,58 @@ Incident Lab 로그와 Health Check Lab의
 
 Health Check v1.0을 활용한 정상 통합 검사
 24/24 및 환경 재현성 검증 47/47을 완료하였다.
+## 신규 PC 환경 재현성 검증 (Cross-machine Reproducibility)
+
+- 검증일: 2026-12-08
+- 검증 목적: 기존 실습 환경의 신규 PC 이식성 및 재현성 확인
+- 운영 환경: Windows / WSL2 / Ubuntu 24.04 LTS
+- 기준 저장소 Commit: 58b53b5
+- 검증 대상: Week 01 Day 06 Integrated Lab
+- Health Check Version: 1.0
+
+### 환경 구성
+
+- 신규 PC에 Ubuntu 및 필수 패키지 설치
+- GitHub 저장소 Clone 및 기존 학습 자료 복원
+- 실습용 사용자 3개 및 그룹 4개 생성
+- 사용자별 그룹 소속 및 비밀번호 잠금 상태 검증
+- 기존 setup.sh 및 verify.sh 수정 없이 실행
+- 독립적인 임시 실습 디렉터리 생성
+
+### 검증 결과
+
+| 검증 항목 | 결과 |
+|---|---|
+| 필수 명령어 검증 | 13/13 PASS |
+| 스크립트 문법 검증 | 4/4 PASS |
+| 실행 전 기준 환경 검증 | 4/4 PASS |
+| 접근 권한 검증 | 36/36 PASS |
+| 접근 허용 정책 | 15/15 PASS |
+| 접근 거부 정책 | 21/21 PASS |
+| Application 로그 | 14줄 |
+| Inventory 품목 수 | 5개 |
+| Inventory 총수량 | 650 |
+| File Health Check | 12/12 PASS |
+| Data Health Check | 8/8 PASS |
+| Integrated Health Check | 24/24 PASS |
+| 실행 후 파일 무결성 및 ACL | PASS |
+| 최종 재현성 검증 | 47/47 PASS |
+
+### 최종 결과
+
+```text
+Total Verification Checks: 47
+Passed Verification Checks: 47
+Failed Verification Checks: 0
+Reproducibility Verification: PASS
+```
+
+### 결론 및 검증 범위
+
+기존 PC에서 개발한 자동 구성 및 검증 스크립트를 수정하지 않고 신규 PC에서 동일한 실습 환경을 재현하였다.
+
+파일 무결성, 사용자별 접근 권한, ACL, 애플리케이션 실행, 데이터 및 시스템 상태 검증을 모두 통과하였다.
+
+필수 패키지 설치와 사용자 및 그룹 생성은 사전 수동 구성으로 진행하였다. 이번 검증은 WSL2 기반 실습 환경을 대상으로 하며 실제 운영 서버의 재현성을 보장하지 않는다.
+
+통합 Health Check의 프로세스 검증은 별도의 테스트 프로세스를 대상으로 수행하였다.
