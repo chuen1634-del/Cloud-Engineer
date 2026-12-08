@@ -25,3 +25,35 @@
 
 네트워크 장애 발생 시 인터페이스 상태,
 IP 주소, Routing 정보를 확인하는 데 활용한다.
+
+
+## Day 02 - Subnet 및 CIDR
+
+| 명령어 및 함수 | 기능 |
+|---|---|
+| python3 --version | Python 버전 확인 |
+| python3 -c | Python 코드 직접 실행 |
+| import ipaddress | IP 주소 관리 라이브러리 호출 |
+| ip_network() | 네트워크 주소 계산 |
+| ip_address() | IP 주소 객체 생성 |
+| strict=False | Host 주소를 네트워크 주소로 변환 |
+| net.netmask | Subnet Mask 조회 |
+| net.network_address | Network Address 조회 |
+| net.broadcast_address | Broadcast Address 조회 |
+| net.num_addresses | 전체 IP 개수 조회 |
+| in net | 해당 네트워크에 속하는지 검사 |
+
+### 네트워크 주소 계산 예시
+
+```bash
+python3 -c "import ipaddress; print(ipaddress.ip_network('192.168.10.70/26', strict=False))"
+```
+
+실행 결과: 192.168.10.64/26
+
+### 실무 활용
+
+- Cloud VNet 및 VPC 주소 범위 설계
+- Subnet별 IP 할당 범위 확인
+- 네트워크 주소 중복 여부 분석
+- Routing 및 Firewall 정책 설정
