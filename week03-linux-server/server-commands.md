@@ -148,3 +148,73 @@
 | -l | dpkg 패키지 상태 조회 |
 | -L | dpkg 설치 파일 목록 조회 |
 | -S | dpkg 파일 소속 패키지 검색 |
+
+
+## Day 03. Systemd & Service
+
+### 1. 서비스 생명주기 관리
+
+| 명령어 | 기능 |
+|---|---|
+| sudo systemctl start SERVICE | 서비스 시작 |
+| sudo systemctl stop SERVICE | 서비스 중지 |
+| sudo systemctl restart SERVICE | 서비스 재시작 |
+| sudo systemctl enable SERVICE | 자동 시작 설정 |
+| sudo systemctl disable SERVICE | 자동 시작 해제 |
+| sudo systemctl daemon-reload | Unit 설정 다시 읽기 |
+| sudo systemctl reset-failed SERVICE | 실패 상태 초기화 |
+
+### 2. 서비스 설정 및 속성 조회
+
+| 명령어 | 기능 |
+|---|---|
+| systemctl cat SERVICE | Unit 설정 파일 조회 |
+| systemctl show SERVICE | 서비스 속성 조회 |
+| systemctl show SERVICE -p MainPID | Main Process ID 조회 |
+| systemctl show SERVICE -p User | 실행 사용자 설정 조회 |
+| systemctl show SERVICE -p Group | 실행 그룹 설정 조회 |
+| systemctl show SERVICE -p Restart | 자동 재시작 정책 조회 |
+| systemctl list-unit-files SERVICE | Unit 파일 등록 상태 확인 |
+| systemd-analyze verify FILE | Unit 파일 사전 검증 |
+
+### 3. 서비스 로그 조회
+
+| 명령어 | 기능 |
+|---|---|
+| sudo journalctl -u SERVICE | 특정 서비스 로그 조회 |
+| sudo journalctl -u SERVICE -n 10 --no-pager | 최근 로그 10개 조회 |
+| sudo journalctl -u SERVICE -n 20 --no-pager | 최근 로그 20개 조회 |
+
+### 4. 주요 Unit 설정
+
+| 설정 | 기능 |
+|---|---|
+| Description | 서비스 설명 |
+| After | 실행 순서 지정 |
+| Type | 서비스 실행 유형 |
+| User | 서비스 실행 사용자 |
+| Group | 서비스 실행 그룹 |
+| WorkingDirectory | 실행 작업 디렉터리 |
+| ExecStart | 서비스 실행 명령어 |
+| Restart | 자동 재시작 정책 |
+| RestartSec | 재시작 대기 시간 |
+| NoNewPrivileges | 추가 권한 획득 제한 |
+| WantedBy | 자동 시작 연결 대상 |
+
+### 5. 주요 오류 및 대응
+
+| 오류 | 의미 | 확인 방법 |
+|---|---|---|
+| 203/EXEC | 실행 파일 호출 실패 | ExecStart 및 파일 권한 확인 |
+| curl error 7 | 서버 연결 실패 | Service 및 Listener 확인 |
+| HTTP 404 | 요청 리소스 없음 | URL 및 대상 파일 확인 |
+
+### 6. 서비스 변경 절차
+
+1. 정상 설정 백업
+2. Unit 파일 수정
+3. systemd-analyze verify
+4. systemctl daemon-reload
+5. systemctl restart
+6. Service 및 Port 확인
+7. HTTP 및 데이터 응답 검증
