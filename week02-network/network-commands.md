@@ -86,3 +86,49 @@ python3 -c "import ipaddress; print(ipaddress.ip_network('192.168.10.70/26', str
 
 서비스의 Port 상태와 HTTP 응답을 확인하여
 네트워크 장애와 애플리케이션 장애를 구분한다.
+
+
+## Day 04 - DNS
+
+| 명령어 | 기능 |
+|---|---|
+| cat /etc/resolv.conf | DNS 설정 확인 |
+| resolvectl status | DNS Resolver 상태 조회 |
+| cat /etc/hosts | 로컬 호스트 이름 매핑 확인 |
+| command -v dig | dig 설치 여부 확인 |
+| sudo apt install bind9-dnsutils | DNS 조회 도구 설치 |
+| getent hosts localhost | 로컬 이름 해석 |
+| getent ahostsv4 example.com | IPv4 이름 해석 |
+| dig example.com A | IPv4 Record 상세 조회 |
+| dig example.com A +short | IPv4 Record 간략 조회 |
+| dig example.com AAAA +short | IPv6 Record 조회 |
+| dig example.com MX +short | 메일 Record 조회 |
+| nslookup -type=A example.com | IPv4 Record 조회 |
+| dig network-lab.invalid A | 존재하지 않는 도메인 조회 |
+| curl -I https://example.com | HTTPS 응답 헤더 조회 |
+| echo $? | 직전 명령어 종료 코드 확인 |
+
+### 주요 DNS 응답 상태
+
+| 상태 | 의미 |
+|---|---|
+| NOERROR | DNS 질의 정상 처리 |
+| NXDOMAIN | 도메인 이름이 존재하지 않음 |
+| SERVFAIL | DNS 질의 처리 실패 |
+| REFUSED | DNS 서버가 질의 처리 거부 |
+| Timeout | 제한 시간 내 응답 없음 |
+
+### 주요 옵션 및 출력 항목
+
+- +short: DNS 조회 결과 간략 출력
+- -type: 조회할 Record 유형 지정
+- TTL: DNS Record의 남은 캐시 유효시간
+- ANSWER: DNS 응답 Record 개수
+- Query Time: DNS 질의 응답 시간
+
+### 실무 활용
+
+DNS 이름 해석 상태와 실제 서비스 연결 상태를
+구분하여 네트워크 장애 원인을 분석한다.
+
+Exit Code가 0이더라도 DNS Status를 확인해야 한다.
