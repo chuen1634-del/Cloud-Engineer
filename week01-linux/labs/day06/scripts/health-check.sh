@@ -6,7 +6,7 @@ set -o pipefail
 export LC_ALL=C
 
 # 스크립트 버전
-VERSION="0.4"
+VERSION="1.0"
 
 # 점검 결과 카운터
 PASS_COUNT=0
@@ -382,6 +382,232 @@ check_files() {
     check_configuration "$target"
     check_operator_permissions "$target"
 }
+# 업무 데이터 검사
+check_inventory_data() {
+    local target="$1"
+    local data="$target/data/inventory.csv"
+    local output
+    local header_ok fields_ok ids_ok quantity_ok
+    local records total
+
+    # 재고 데이터 구조 및 수량 분석
+    if ! output="$(sudo -n -u labops awk -F, '
+        BEGIN {
+            header_ok = 0
+            fields_ok = 1
+            ids_ok = 1
+            quantity_ok = 1
+            records = 0
+            total = 0
+        }
+
+        NR == 1 {
+            header_ok = ($0 == "ITEM_ID,ITEM_NAME,QUANTITY")
+            next
+        }
+
+        NR > 1 {
+            records++
+
+            if (NF != 3)
+                fields_ok = 0
+
+            if ($1 == "" ||
+                $1 ~ /[[:space:]]/ ||
+                seen[$1]++)
+                ids_ok = 0
+
+            if ($3 !~ /^[0-9]+$/) {
+                quantity_ok = 0
+            } else {
+                total += $3
+            }
+        }
+
+        END {
+            printf "%d %d %d %d %d %.0f\n", \
+                header_ok, fields_ok, ids_ok, \
+                quantity_ok, records, total
+        }
+    ' "$data")"
+    then
+        record_result FAIL "Inventory Data: Unreadable"
+        return
+    fi
+
+    read -r header_ok fields_ok ids_ok quantity_ok \
+        records total <<< "$output"
+
+    # 헤더 검사
+    if [[ "$header_ok" == 1 ]]
+    then
+        record_result PASS "Inventory CSV Header"
+    else
+        record_result FAIL "Inventory CSV Header"
+    fi
+
+    # 필드 개수 검사
+    if [[ "$fields_ok" == 1 && "$records" != 0 ]]
+    then
+        record_result PASS "Inventory Field Structure"
+    else
+        record_result FAIL "Inventory Field Structure"
+    fi
+
+    # 품번 공백 및 중복 검사
+    if [[ "$ids_ok" == 1 && "$records" != 0 ]]
+    then
+        record_result PASS "Inventory Item IDs"
+    else
+        record_result FAIL "Inventory Item IDs"
+    fi
+
+    # 재고 수량 형식 검사
+    if [[ "$quantity_ok" == 1 && "$records" != 0 ]]
+    then
+        record_result PASS "Inventory Quantity Format"
+    else
+        record_result FAIL "Inventory Quantity Format"
+    fi
+
+    # 재고 레코드 개수 검사
+    if [[ "$records" == 5 ]]
+    then
+        record_result PASS "Inventory Record Count: $records"
+    else
+        record_result FAIL "Inventory Record Count: $records"
+    fi
+
+    # 정상 기준 재고 합계 검사
+    if [[ "$quantity_ok" == 1 && "$total" == 650 ]]
+    then
+        record_result PASS "Inventory Total Quantity: $total"
+    else
+        record_result FAIL "Inventory Total Quantity: $total"
+    fi
+}
+# 최근 애플리케이션 실행 로그 검사
+check_latest_log() {
+    local target="$1"
+    local log="$target/logs/application.log"
+
+    if sudo -n -u labops tail -n 14 "$log" |
+        awk '
+            NR == 1 {
+                if ($0 ~ /INFO Application started PID=[0-9]+$/) {
+                    split($NF, p, "=")
+                    pid = p[2]
+                    started = 1
+                }
+            }
+
+            NR >= 2 && NR <= 13 {
+                expected = "Heartbeat=" (NR-1)
+
+                if ($(NF-1) == expected &&
+                    $NF == "TotalQuantity=650" &&
+                    $0 ~ /INFO Heartbeat=/)
+                    normal++
+            }
+
+            NR == 14 {
+                if (started == 1 &&
+                    $0 ~ /INFO Application completed PID=[0-9]+$/ &&
+                    $NF == ("PID=" pid))
+                    completed = 1
+            }
+
+            /ERROR/ {
+                errors++
+            }
+
+            END {
+                if (NR == 14 &&
+                    started == 1 &&
+                    normal == 12 &&
+                    completed == 1 &&
+                    errors == 0)
+                    exit 0
+                else
+                    exit 1
+            }
+        '
+    then
+        record_result PASS "Latest Application Execution"
+    else
+        record_result FAIL "Latest Application Execution"
+    fi
+}
+# 업무 데이터 및 로그 종합 점검
+check_data_and_logs() {
+    local target="$1"
+
+    if [[ "$target" != /tmp/day06-incident.*/server ]] ||
+       [[ ! -d "$target" ]]
+    then
+        record_result FAIL "Invalid Incident Lab Directory"
+        return
+    fi
+
+    if ! sudo -n -u labops true
+    then
+        record_result FAIL "Operator Account Unavailable"
+        return
+    fi
+
+    record_result PASS "Target Directory"
+
+    check_inventory_data "$target"
+    check_latest_log "$target"
+}
+# 전체 시스템 통합 점검
+check_all() {
+    local target="$1"
+    local pid="$2"
+
+    echo "=== INTEGRATED HEALTH CHECK ==="
+
+    # 점검 대상 경로 사전 확인
+    if [[ "$target" != /tmp/day06-incident.*/server ]] ||
+       [[ ! -d "$target" ]]
+    then
+        record_result FAIL "Invalid Incident Lab Directory"
+        return
+    fi
+
+    # 관리자 인증 상태 확인
+    if ! sudo -n true
+    then
+        record_result FAIL "Sudo Authentication Required"
+        return
+    fi
+
+    # 시스템 리소스 점검
+    echo
+    echo "=== SECTION 1: SYSTEM RESOURCES ==="
+
+    check_cpu
+    check_memory
+    check_disk
+
+    # 프로세스 상태 점검
+    echo
+    echo "=== SECTION 2: PROCESS STATE ==="
+
+    check_process "$pid"
+
+    # 파일 및 접근 권한 점검
+    echo
+    echo "=== SECTION 3: FILES AND PERMISSIONS ==="
+
+    check_files "$target"
+
+    # 업무 데이터 및 로그 점검
+    echo
+    echo "=== SECTION 4: DATA AND LOGS ==="
+
+    check_data_and_logs "$target"
+}
 # 최종 결과 집계
 print_summary() {
     local total
@@ -454,6 +680,13 @@ case "${1:-}" in
         echo "=== FILE AND PERMISSION CHECK ==="
         check_files "${2:-}"
         ;;
+    --data)
+        echo "=== DATA AND LOG HEALTH CHECK ==="
+        check_data_and_logs "${2:-}"
+        ;;
+    --all)
+        check_all "${2:-}" "${3:-}"
+        ;;
     --test-process-states)
         for state in R S D T t Z X I UNKNOWN
         do
@@ -466,7 +699,9 @@ case "${1:-}" in
         echo "Modes:"
         echo "  --resources"
         echo "  --files TARGET_DIRECTORY"
-        echo "  --test-pass"
+        echo "  --data TARGET_DIRECTORY"
+        echo "  --all TARGET_DIRECTORY PID"
+	echo "  --test-pass"
         echo "  --test-warn"
         echo "  --test-fail"
         echo "  --test-thresholds"

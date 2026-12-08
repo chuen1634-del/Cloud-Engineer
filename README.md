@@ -52,7 +52,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | Day 03 | 파일 관리 및 설정 복구 | 완료 |
 | Day 04 | Linux 로그 분석 | 완료 |
 | Day 05 | 사용자 및 접근 권한 관리 | 실습 및 복원 검증 완료 |
-| Day 06 | Linux 통합 실습 | 예정 |
+| Day 06 | Linux 통합 실습 및 운영 자동화 | 실습 및 재현성 검증 완료 |
 | Day 07 | 주간 학습 복습 및 정리 | 예정 |
 
 ### 2. 주요 실습 성과
@@ -64,6 +64,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | Day 03 | 파일 관리, 백업 및 설정 복구 | SHA-256 기반 원본 무결성 확인 |
 | Day 04 | 로그 분석 및 장애 원인 분석 | 환경 복원 및 파일 24개 무결성 검증 |
 | Day 05 | 사용자, 그룹, ACL 및 특수 권한 | 환경 복원 자동 검증 56개 통과 |
+| Day 06 | 프로세스 관리, 장애 대응 및 상태 점검 자동화 | 장애 탐지 5/5, 회귀 검증 31/31, 환경 재현 47/47 |
 
 ### 3. 실습 문서 (Lab Documentation)
 
@@ -84,6 +85,13 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 - [최종 테스트 결과 보고서](week01-linux/labs/day05/evidence/test-results.md)
 - [환경 복원 자동 검증 결과](week01-linux/labs/day05/evidence/verification-output.txt)
 - [Git Index 기반 자동 검증 결과](week01-linux/labs/day05/evidence/staged-verification-output.txt)
+
+#### Day 06 - Linux 통합 운영 및 자동화
+
+- [통합 실습 보고서](week01-linux/day06-integrated-lab.md)
+- [Health Check 사용 가이드](week01-linux/labs/day06/health-check-guide.md)
+- [Health Check 검증 결과](week01-linux/labs/day06/evidence/health-check-results.md)
+- [환경 재현성 검증 결과](week01-linux/labs/day06/evidence/reproducibility-results.md)
 
 #### 공통 학습 자료
 
