@@ -212,7 +212,7 @@ bash verify.sh "$RESTORE_TARGET"
 | 02 | Subnet 및 CIDR | 완료 |
 | 03 | TCP / UDP 및 Port | 완료 |
 | 04 | DNS | 완료 |
-| 05 | Routing 및 NAT | 예정 |
+| 05 | Routing 및 NAT | 완료 |
 | 06 | Network Troubleshooting | 예정 |
 | 07 | 핵심 복습 및 독립 실습 | 예정 |
 
@@ -222,4 +222,5 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day 02 - Subnet 및 CIDR](week02-network/day02-subnet-cidr.md)
 - [Day 03 - TCP / UDP 및 Port](week02-network/day03-tcp-udp-port.md)
 - [Day 04 - DNS](week02-network/day04-dns.md)
+- [Day 05 - Routing 및 NAT](week02-network/day05-routing-nat.md)
 - [Network 누적 명령어 사전](week02-network/network-commands.md)

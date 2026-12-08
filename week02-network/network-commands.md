@@ -132,3 +132,36 @@ DNS 이름 해석 상태와 실제 서비스 연결 상태를
 구분하여 네트워크 장애 원인을 분석한다.
 
 Exit Code가 0이더라도 DNS Status를 확인해야 한다.
+
+
+## Day 05 - Routing 및 NAT
+
+| 명령어 | 기능 |
+|---|---|
+| ip route show | Routing Table 조회 |
+| ip route show default | Default Route 조회 |
+| ip route get IP | 목적지별 경로 선택 결과 조회 |
+| ip route show default \| awk '{print $3}' | Gateway IP 추출 |
+| ip route show default \| awk '{print $5}' | Interface 이름 추출 |
+| curl -w | 지정된 통신 결과 출력 |
+| curl -sS | 진행률 숨김 및 오류 표시 |
+| curl -o /dev/null | 응답 본문 폐기 |
+
+### curl 통신 시간 분석
+
+| 변수 | 의미 |
+|---|---|
+| time_namelookup | DNS 이름 해석 완료까지의 시간 |
+| time_connect | TCP 연결 완료까지의 시간 |
+| time_appconnect | TLS 연결 완료까지의 시간 |
+| time_total | 전체 요청 소요 시간 |
+| http_code | HTTP 응답 상태 코드 |
+
+각 시간은 요청 시작 시점부터의 누적 시간이다.
+
+### 실무 활용
+
+- 목적지별 Routing 경로 분석
+- Gateway 및 Interface 확인
+- 네트워크 통신 지연 구간 분석
+- Cloud Route Table 및 NAT Gateway 구성 이해
