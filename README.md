@@ -20,7 +20,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 |---|---|---|
 | 01 | Linux Fundamentals | Completed |
 | 02 | Network Fundamentals | Completed |
-| 03 | Linux Server | Pending |
+| 03 | Linux Server | In Progress |
 | 04 | Azure Infrastructure | Pending |
 | 05 | Web Server | Pending |
 | 06 | Troubleshooting | Pending |
@@ -226,3 +226,21 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day 06 - Network Troubleshooting](week02-network/day06-network-troubleshooting.md)
 - [Day 07 - Network 핵심 복습 및 독립 실습](week02-network/day07-review.md)
 - [Network 누적 명령어 사전](week02-network/network-commands.md)
+
+
+## Week 03 - Linux Server Operations
+
+| Day | 학습 주제 | 상태 |
+|---|---|---|
+| 01 | Linux Server Architecture | 완료 |
+| 02 | Package Management | 예정 |
+| 03 | Systemd & Service | 예정 |
+| 04 | Server Configuration | 예정 |
+| 05 | Server Logging | 예정 |
+| 06 | Server Operations Lab | 예정 |
+| 07 | Review | 예정 |
+
+### 학습 자료
+
+- [Day 01 - Linux Server Architecture](week03-linux-server/day01-server-architecture.md)
+- [Server Command Reference](week03-linux-server/server-commands.md)
