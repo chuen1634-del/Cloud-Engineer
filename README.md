@@ -19,7 +19,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | Week | Topic | Status |
 |---|---|---|
 | 01 | Linux Fundamentals | Completed |
-| 02 | Network Fundamentals | Pending |
+| 02 | Network Fundamentals | In Progress |
 | 03 | Linux Server | Pending |
 | 04 | Azure Infrastructure | Pending |
 | 05 | Web Server | Pending |
@@ -203,3 +203,20 @@ bash verify.sh "$RESTORE_TARGET"
 - 모든 업무 데이터는 가상의 실습 데이터를 사용한다.
 
 향후 네트워크, 클라우드 인프라, IaC, 컨테이너, CI/CD 및 모니터링 영역으로 학습 범위를 확장한다.
+
+## Week 02 - Network Fundamentals
+
+| Day | 학습 주제 | 상태 |
+|---|---|---|
+| 01 | IP 주소 및 네트워크 기본 구조 | 완료 |
+| 02 | Subnet 및 CIDR | 예정 |
+| 03 | TCP / UDP 및 Port | 예정 |
+| 04 | DNS | 예정 |
+| 05 | Routing 및 NAT | 예정 |
+| 06 | Network Troubleshooting | 예정 |
+| 07 | 핵심 복습 및 독립 실습 | 예정 |
+
+### 학습 자료
+
+- [Day 01 - 네트워크 기본 구조](week02-network/day01-network-basics.md)
+- [Network 누적 명령어 사전](week02-network/network-commands.md)
