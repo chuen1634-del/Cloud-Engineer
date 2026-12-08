@@ -165,3 +165,33 @@ Exit Code가 0이더라도 DNS Status를 확인해야 한다.
 - Gateway 및 Interface 확인
 - 네트워크 통신 지연 구간 분석
 - Cloud Route Table 및 NAT Gateway 구성 이해
+
+
+## Day 06 - Network Troubleshooting
+
+| 명령어 | 기능 |
+|---|---|
+| pgrep -af "http.server 8080" | 웹 서버 프로세스 조회 |
+| ss -tln | TCP 수신 대기 Port 조회 |
+| ss -tln \| grep ":8080" | 특정 Port 조회 |
+| curl --connect-timeout 3 URL | 제한 시간 내 연결 검증 |
+| curl -I URL | HTTP HEAD 요청 |
+| curl -i URL | HTTP 응답 헤더 및 본문 조회 |
+| ls -l | 요청한 리소스의 파일 정보 확인 |
+| grep -E | 정규표현식을 활용한 검색 |
+
+### 장애 증상별 분석 기준
+
+| 증상 | 우선 확인 대상 |
+|---|---|
+| Connection refused | Process, Port |
+| Connection timeout | Routing, Firewall, Network |
+| Could not resolve host | DNS 및 요청 주소 |
+| NXDOMAIN | 도메인 존재 여부 |
+| HTTP 404 | URL, 파일 및 리소스 |
+| HTTP 500 | Application 내부 오류 |
+
+### 실무 활용
+
+장애 현상 파악, 원인 분석, 복구 및 정상화 검증을
+구분하여 단계별로 수행한다.
