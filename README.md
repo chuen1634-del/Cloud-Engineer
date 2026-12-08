@@ -210,7 +210,7 @@ bash verify.sh "$RESTORE_TARGET"
 |---|---|---|
 | 01 | IP 주소 및 네트워크 기본 구조 | 완료 |
 | 02 | Subnet 및 CIDR | 완료 |
-| 03 | TCP / UDP 및 Port | 예정 |
+| 03 | TCP / UDP 및 Port | 완료 |
 | 04 | DNS | 예정 |
 | 05 | Routing 및 NAT | 예정 |
 | 06 | Network Troubleshooting | 예정 |
@@ -220,4 +220,5 @@ bash verify.sh "$RESTORE_TARGET"
 
 - [Day 01 - 네트워크 기본 구조](week02-network/day01-network-basics.md)
 - [Day 02 - Subnet 및 CIDR](week02-network/day02-subnet-cidr.md)
+- [Day 03 - TCP / UDP 및 Port](week02-network/day03-tcp-udp-port.md)
 - [Network 누적 명령어 사전](week02-network/network-commands.md)

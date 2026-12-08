@@ -57,3 +57,32 @@ python3 -c "import ipaddress; print(ipaddress.ip_network('192.168.10.70/26', str
 - Subnet별 IP 할당 범위 확인
 - 네트워크 주소 중복 여부 분석
 - Routing 및 Firewall 정책 설정
+
+
+## Day 03 - TCP / UDP 및 Port
+
+| 명령어 | 기능 |
+|---|---|
+| ss -tuln | TCP 및 UDP 수신 관련 소켓 조회 |
+| ss -tln | TCP 수신 대기 Port 조회 |
+| ss -tln \| grep ":8080" | 8080 Port 조회 |
+| python3 -m http.server | 테스트 웹 서버 실행 |
+| curl URL | HTTP 요청 및 응답 확인 |
+| curl -I URL | HTTP HEAD 요청 |
+| curl --connect-timeout 3 URL | 연결 제한 시간 3초 설정 |
+| Ctrl + C | Foreground 프로세스 중단 |
+
+### 주요 옵션
+
+- -t: TCP 소켓 조회
+- -u: UDP 소켓 조회
+- -l: 수신 대기 소켓 조회
+- -n: 주소 및 Port를 숫자로 표시
+- -m: Python 모듈 실행
+- --bind: 서버가 사용할 로컬 주소 지정
+- -I: HTTP HEAD 요청
+
+### 실무 활용
+
+서비스의 Port 상태와 HTTP 응답을 확인하여
+네트워크 장애와 애플리케이션 장애를 구분한다.
