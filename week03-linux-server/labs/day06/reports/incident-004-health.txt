@@ -1,0 +1,17 @@
+================================
+Inventory Server Health Check
+================================
+[FAIL] Service running
+[PASS] Journald running
+[FAIL] TCP port 8080
+[FAIL] HTML HTTP 200
+[FAIL] JSON HTTP 200
+[PASS] Inventory file readable
+[PASS] JSON syntax
+[FAIL] Inventory data: 5 items / 650
+[PASS] File integrity
+================================
+PASS: 4
+FAIL: 5
+TOTAL: 9
+RESULT: UNHEALTHY

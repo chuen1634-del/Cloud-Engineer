@@ -236,7 +236,7 @@ bash verify.sh "$RESTORE_TARGET"
 | 02 | Package Management | 완료 |
 | 03 | Systemd & Service | 완료 |
 | 04 | Server Configuration | 완료 |
-| 05 | Server Logging | 예정 |
+| 05 | Server Logging | 완료 |
 | 06 | Server Operations Lab | 예정 |
 | 07 | Review | 예정 |
 
@@ -248,5 +248,8 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day04 - Server Configuration](week03-linux-server/day04-server-configuration.md)
 - [Day05 - Server Logging](week03-linux-server/day05-server-logging.md)
 - [Day05 - Incident Report](week03-linux-server/labs/day05/incident-report.md)
+- [Day06 - Server Operations Lab](week03-linux-server/day06-server-operations.md)
+- [Day06 - Incident Report](week03-linux-server/labs/day06/incident-report.md)
+- [Day06 - Operations Runbook](week03-linux-server/labs/day06/runbook.md)
 - [SRV-INC-001 - Service Execution Failure](week03-linux-server/labs/day03/incident-analysis.md)
 - [Server Command Reference](week03-linux-server/server-commands.md)
