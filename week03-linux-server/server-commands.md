@@ -218,3 +218,71 @@
 5. systemctl restart
 6. Service 및 Port 확인
 7. HTTP 및 데이터 응답 검증
+
+## Day04 - Server Configuration
+
+### 설정 파일 관리
+
+| 명령어 | 설명 |
+|---|---|
+| cp -p SOURCE DEST | 원본 속성을 가능한 범위에서 보존하여 백업 |
+| diff -u FILE1 FILE2 | 설정 파일 변경 사항 비교 |
+| sha256sum FILE | SHA256 해시값 계산 |
+| sha256sum -c CHECKSUM_FILE | 저장된 해시값을 기준으로 무결성 검증 |
+| sudo install -m 644 -o root -g root SOURCE DEST | 권한과 소유자를 지정하여 파일 복사 |
+
+### Systemd 설정 관리
+
+| 명령어 | 설명 |
+|---|---|
+| systemd-analyze verify UNIT_FILE | 서비스 정의 파일 검증 |
+| sudo systemctl daemon-reload | 변경된 서비스 정의 다시 읽기 |
+| sudo systemctl restart SERVICE | 서비스 재시작 |
+| systemctl show SERVICE -p EnvironmentFiles --no-pager | 환경 설정 파일 정보 조회 |
+| systemctl is-active SERVICE | 서비스 실행 상태 확인 |
+| systemctl is-enabled SERVICE | 자동 시작 설정 확인 |
+| sudo systemctl reset-failed SERVICE | 실패 상태 및 시작 제한 카운터 초기화 |
+
+### 네트워크 및 서비스 검증
+
+| 명령어 | 설명 |
+|---|---|
+| ss -tln '( sport = :8080 )' | 특정 TCP 포트 수신 대기 확인 |
+| ss -tlnp | TCP 수신 대기 포트 및 프로세스 확인 |
+| curl -I URL | HTTP 응답 헤더 조회 |
+| curl --retry 3 URL | 실패 조건에 따라 최대 3회 재시도 |
+| curl --retry-connrefused URL | 연결 거부를 재시도 조건에 포함 |
+| curl --retry-delay 1 URL | 재시도 간격 1초 지정 |
+| curl --max-time 3 URL | 개별 요청의 최대 실행 시간 3초 지정 |
+
+### 서비스 설정 항목
+
+| 설정 | 설명 |
+|---|---|
+| EnvironmentFile | 외부 환경 변수 파일 지정 |
+| ${PORT} | 환경 변수 참조 |
+| WorkingDirectory | 서비스 실행 기준 디렉터리 |
+| Type=simple | 메인 프로세스 생성 후 서비스 시작 상태 처리 |
+| Restart=on-failure | 비정상 종료 시 자동 재시작 |
+| NoNewPrivileges=true | 실행 이후 새로운 권한 획득 제한 |
+
+### 설정 변경 표준 절차
+
+1. 현재 상태 확인
+2. 원본 설정 백업
+3. 설정 변경
+4. 변경 사항 비교
+5. 설정 검증
+6. 서비스 반영
+7. 프로세스, 포트, HTTP 응답 검증
+8. 필요 시 롤백
+
+### 장애 코드
+
+| 오류 | 설명 |
+|---|---|
+| 200/CHDIR | 작업 디렉터리 변경 실패 |
+| curl (7) | 서버 연결 실패 |
+| Unit not loaded | 해당 서비스가 현재 Systemd에 로드되어 있지 않음 |
+
+서비스 실행 상태와 애플리케이션 준비 상태를 구분하여 판단한다.
