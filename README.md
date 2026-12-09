@@ -246,5 +246,7 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day 02 - Package Management](week03-linux-server/day02-package-management.md)
 - [Day 03 - Systemd & Service](week03-linux-server/day03-systemd-service.md)
 - [Day04 - Server Configuration](week03-linux-server/day04-server-configuration.md)
+- [Day05 - Server Logging](week03-linux-server/day05-server-logging.md)
+- [Day05 - Incident Report](week03-linux-server/labs/day05/incident-report.md)
 - [SRV-INC-001 - Service Execution Failure](week03-linux-server/labs/day03/incident-analysis.md)
 - [Server Command Reference](week03-linux-server/server-commands.md)

@@ -286,3 +286,88 @@
 | Unit not loaded | 해당 서비스가 현재 Systemd에 로드되어 있지 않음 |
 
 서비스 실행 상태와 애플리케이션 준비 상태를 구분하여 판단한다.
+
+## Day05 - Server Logging
+
+### Journalctl 로그 조회
+
+| 명령어 및 옵션 | 설명 |
+|---|---|
+| journalctl -u SERVICE | 특정 서비스 로그 조회 |
+| journalctl -n 10 | 최근 로그 10개 조회 |
+| journalctl -b | 현재 부팅 세션 로그 조회 |
+| journalctl -f | 실시간 로그 모니터링 |
+| journalctl -f -n 0 | 기존 로그를 제외한 신규 로그 실시간 조회 |
+| journalctl --since "30 minutes ago" | 최근 30분 로그 조회 |
+| journalctl --since TIME --until TIME | 특정 시간 범위 로그 조회 |
+| journalctl -p err | Error 이상 중요도 로그 조회 |
+| journalctl -o cat | 로그 메시지 중심 출력 |
+| journalctl --no-pager | 페이지 단위 출력 비활성화 |
+| journalctl --disk-usage | Journal 디스크 사용량 조회 |
+
+### 로그 분석 명령어
+
+| 명령어 | 설명 |
+|---|---|
+| grep -E PATTERN FILE | 확장 정규표현식 검색 |
+| grep -Ei PATTERN FILE | 대소문자를 구분하지 않는 확장 정규표현식 검색 |
+| grep -c PATTERN FILE | 조건과 일치하는 행 개수 집계 |
+| awk '{print $(NF-1)}' FILE | 마지막에서 두 번째 필드 추출 |
+| awk -F '"' '{print $2}' FILE | 큰따옴표 기준 두 번째 필드 추출 |
+| sort | 데이터 정렬 |
+| sort -nr | 숫자 기준 내림차순 정렬 |
+| uniq -c | 연속된 동일 데이터 개수 집계 |
+| wc -l FILE | 파일 행 개수 확인 |
+
+### AWK 주요 변수 및 표현식
+
+| 항목 | 설명 |
+|---|---|
+| NR | 전체 처리 행 개수 |
+| NF | 현재 행의 필드 개수 |
+| $1 | 첫 번째 필드 |
+| $NF | 마지막 필드 |
+| $(NF-1) | 마지막에서 두 번째 필드 |
+| count++ | 변수 값을 1 증가 |
+| END | 전체 데이터 처리 후 실행 |
+| printf | 지정된 형식으로 출력 |
+| %.1f | 소수점 첫째 자리까지 출력 |
+| %% | 퍼센트 기호 출력 |
+
+### 서비스 실행 환경 검증
+
+| 명령어 | 설명 |
+|---|---|
+| sudo -u USER COMMAND | 지정된 사용자 권한으로 명령어 실행 |
+| test -d PATH | 디렉터리 존재 여부 확인 |
+| test -x PATH | 실행 또는 디렉터리 탐색 권한 확인 |
+| test -r PATH | 읽기 권한 확인 |
+| COMMAND1 && COMMAND2 | 첫 번째 명령어 성공 시 두 번째 명령어 실행 |
+
+### Journal Priority
+
+| Level | Name |
+|---|---|
+| 0 | Emergency |
+| 1 | Alert |
+| 2 | Critical |
+| 3 | Error |
+| 4 | Warning |
+| 5 | Notice |
+| 6 | Informational |
+| 7 | Debug |
+
+숫자가 낮을수록 심각도가 높다.
+
+HTTP 상태 코드와 Journal Priority는 서로 다른 기준이다.
+
+### 로그 분석 표준 절차
+
+1. 대상 서비스 확인
+2. 장애 발생 시간 범위 확인
+3. 서비스 로그 조회
+4. 중요도 및 키워드 기반 필터링
+5. 오류 메시지 및 발생 횟수 분석
+6. 근본 원인 확인
+7. 복구 조치 및 정상 동작 검증
+8. 장애 대응 보고서 작성
