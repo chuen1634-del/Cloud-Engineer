@@ -371,3 +371,74 @@ HTTP 상태 코드와 Journal Priority는 서로 다른 기준이다.
 6. 근본 원인 확인
 7. 복구 조치 및 정상 동작 검증
 8. 장애 대응 보고서 작성
+
+## Day06 - Server Operations Lab
+
+### 데이터 배포 및 검증
+
+| 명령어 | 설명 |
+|---|---|
+| python3 -m json.tool FILE | JSON 문법 검증 및 형식 정리 |
+| curl -fsS URL | HTTP 오류를 실패 처리하고 응답 데이터 조회 |
+| curl -sS -o /dev/null -w '%{http_code}\n' URL | HTTP 상태 코드 출력 |
+| stat -c '%n %a %U:%G' FILE | 파일명, 권한, 소유자 및 그룹 조회 |
+| cmp -s FILE1 FILE2 | 출력 없이 파일 내용 비교 |
+| sudo -v | 관리자 인증 정보 검증 및 갱신 |
+| bash -n SCRIPT | Bash 스크립트 문법 검증 |
+
+### Bash Script 주요 문법
+
+| 문법 | 설명 |
+|---|---|
+| function_name() | 함수 정의 |
+| local VARIABLE | 함수 내부 지역 변수 선언 |
+| $1 | 첫 번째 인수 |
+| shift | 인수 위치 이동 |
+| "$@" | 전달된 인수를 각각 유지하여 참조 |
+| $((VALUE + 1)) | 산술 연산 |
+| $? | 직전 명령어 종료 코드 |
+| exit 0 | 정상 종료 |
+| exit 1 | 비정상 종료 |
+| set -o pipefail | 파이프라인 내 명령어 실패 감지 |
+| for ITEM in VALUES | 지정된 값에 대한 반복 |
+| do / done | 반복문 실행 범위 |
+
+### 로그 및 보고서 분석
+
+| 명령어 | 설명 |
+|---|---|
+| grep -H PATTERN FILE | 파일명을 포함하여 검색 결과 출력 |
+| diff -u FILE1 FILE2 | 파일 간 변경 사항 비교 |
+| sha256sum -c CHECKSUM_FILE | 백업 파일 무결성 검증 |
+
+### 서비스 준비 상태 검증
+
+| 옵션 | 설명 |
+|---|---|
+| --retry 3 | 최대 3회 재시도 |
+| --retry-connrefused | 연결 거부 오류 재시도 |
+| --retry-delay 1 | 재시도 간격 1초 |
+| --max-time 3 | 개별 전송 최대 실행 시간 3초 |
+
+### 장애 유형별 대응
+
+| 증상 | 우선 점검 |
+|---|---|
+| HTTP 404 | 요청 경로, 파일 존재 여부, 읽기 권한 |
+| Connection Refused | 서비스 실행 상태, TCP 수신 대기 |
+| JSON 파싱 실패 | 파일 존재 여부, 읽기 권한, JSON 문법 |
+| 데이터 불일치 | SHA256 또는 cmp 비교 |
+| 반복 실행 실패 | journalctl 로그 및 서비스 설정 |
+
+### 운영 점검 표준 절차
+
+1. Baseline 정상 상태 확인
+2. 백업 및 무결성 검증
+3. 설정 변경 또는 데이터 배포
+4. Health Check 실행
+5. 실패 항목 분석
+6. 근본 원인 확인
+7. 복구 조치
+8. 정상 상태 재검증
+9. Baseline 보고서 비교
+10. 장애 대응 기록 작성

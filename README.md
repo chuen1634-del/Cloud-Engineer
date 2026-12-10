@@ -237,8 +237,8 @@ bash verify.sh "$RESTORE_TARGET"
 | 03 | Systemd & Service | 완료 |
 | 04 | Server Configuration | 완료 |
 | 05 | Server Logging | 완료 |
-| 06 | Server Operations Lab | 예정 |
-| 07 | Review | 예정 |
+| 06 | Server Operations Lab | 완료 |
+| 07 | Review | 완료 |
 
 ### 학습 자료
 
@@ -251,5 +251,6 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day06 - Server Operations Lab](week03-linux-server/day06-server-operations.md)
 - [Day06 - Incident Report](week03-linux-server/labs/day06/incident-report.md)
 - [Day06 - Operations Runbook](week03-linux-server/labs/day06/runbook.md)
+- [Day07 - Server Operations Review](week03-linux-server/day07-review.md)
 - [SRV-INC-001 - Service Execution Failure](week03-linux-server/labs/day03/incident-analysis.md)
 - [Server Command Reference](week03-linux-server/server-commands.md)
