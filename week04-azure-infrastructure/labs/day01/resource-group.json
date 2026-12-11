@@ -1,0 +1,11 @@
+{
+  "Location": "koreacentral",
+  "Name": "rg-cloud-lab-dev",
+  "State": "Succeeded",
+  "Tags": {
+    "Environment": "Development",
+    "ManagedBy": "AzureCLI",
+    "Project": "CloudEngineering",
+    "Purpose": "Learning"
+  }
+}

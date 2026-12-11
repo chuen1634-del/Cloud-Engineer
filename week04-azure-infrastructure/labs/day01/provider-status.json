@@ -1,0 +1,14 @@
+[
+  {
+    "Provider": "Microsoft.Compute",
+    "State": "NotRegistered"
+  },
+  {
+    "Provider": "Microsoft.Network",
+    "State": "NotRegistered"
+  },
+  {
+    "Provider": "Microsoft.Storage",
+    "State": "NotRegistered"
+  }
+]

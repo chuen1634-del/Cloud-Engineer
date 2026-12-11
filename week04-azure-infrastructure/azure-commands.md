@@ -1,0 +1,94 @@
+# Azure CLI Command Reference
+
+## 기본 명령어 구조
+
+az [관리 대상] [작업] [옵션]
+
+예시: az group list --output table
+
+- az: Azure CLI 실행 프로그램
+- group: 관리 대상
+- list: 수행 작업
+- --output table: 출력 형식
+
+## Day01 - Azure Fundamentals
+
+### 1. 설치 및 환경 검증
+
+| 명령어 | 설명 |
+|---|---|
+| command -v az | Azure CLI 실행 경로 확인 |
+| az --version | Azure CLI 버전 확인 |
+| dpkg --no-pager -l azure-cli | 패키지 설치 상태 확인 |
+| sudo apt install azure-cli | Azure CLI 패키지 설치 |
+| lsb_release -cs | Linux 배포판 코드명 확인 |
+| dpkg --print-architecture | 패키지 아키텍처 확인 |
+
+### 2. 인증 및 구독 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az login | Azure 계정 로그인 |
+| az login --use-device-code | Device Code 인증 |
+| az logout | Azure CLI 로그아웃 |
+| az account clear | 구독 캐시 초기화 |
+| az account show | 현재 연결된 구독 확인 |
+| az account list | 접근 가능한 구독 목록 확인 |
+
+Device Code 인증은 Tenant의 보안 정책에 의해 제한될 수 있다.
+
+### 3. Region 및 Provider 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az account list-locations | Azure Region 목록 조회 |
+| az provider list | Resource Provider 목록 조회 |
+| az provider show --namespace NAME | 특정 Provider 정보 조회 |
+
+### 4. Resource Group 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az group exists --name NAME | Resource Group 존재 여부 조회 |
+| az group list | Resource Group 목록 조회 |
+| az group show --name NAME | 특정 Resource Group 정보 조회 |
+| az group create --name NAME --location REGION | Resource Group 생성 |
+| az group update --name NAME --set KEY=VALUE | Resource Group 속성 수정 |
+| az resource list --resource-group NAME | 내부 리소스 목록 조회 |
+
+### 5. 출력 및 필터링 옵션
+
+| 옵션 | 설명 |
+|---|---|
+| --query | JMESPath 기반 데이터 필터링 |
+| --output table | 표 형태 출력 |
+| --output json | JSON 형태 출력 |
+| --output tsv | 탭으로 구분된 값 출력 |
+| --name | 리소스 이름 지정 |
+| --location | 생성 지역 지정 |
+| --resource-group | Resource Group 지정 |
+| --set | 리소스 속성 변경 |
+
+### 6. JMESPath 주요 문법
+
+| 문법 | 설명 |
+|---|---|
+| name | name 속성값 추출 |
+| location | location 속성값 추출 |
+| properties.provisioningState | 중첩 속성값 추출 |
+| {Name:name,State:state} | 지정된 속성을 새로운 이름으로 출력 |
+| [].name | 배열 내 각 항목의 name 추출 |
+| [?조건] | 조건에 해당하는 항목만 선택 |
+| length(@) | 조회 데이터의 개수 반환 |
+
+### 7. 실무 운영 원칙
+
+- 리소스 생성 전 현재 구독을 확인한다.
+- Region 및 Resource Provider 지원 여부를 확인한다.
+- 생성 전 동일한 이름의 리소스 존재 여부를 확인한다.
+- 생성 후 Provisioning State 및 실제 리소스 정보를 검증한다.
+- 리소스에 프로젝트 및 환경 구분용 Tag를 설정한다.
+- CLI 조회 결과와 Portal 화면을 교차 검증한다.
+- 출력 필터링을 활용하여 불필요한 계정 식별정보를 제외한다.
+- 비용 및 보안 정책을 확인한 후 과금 대상 리소스를 생성한다.
+

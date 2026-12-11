@@ -21,7 +21,7 @@ Cloud / Infrastructure Engineer 직무 전환을 목표로 진행하는 8주간�
 | 01 | Linux Fundamentals | Completed |
 | 02 | Network Fundamentals | Completed |
 | 03 | Linux Server | In Progress |
-| 04 | Azure Infrastructure | Pending |
+| 04 | Azure Infrastructure | In Progress |
 | 05 | Web Server | Pending |
 | 06 | Troubleshooting | Pending |
 | 07 | Monitoring | Pending |
@@ -254,3 +254,23 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day07 - Server Operations Review](week03-linux-server/day07-review.md)
 - [SRV-INC-001 - Service Execution Failure](week03-linux-server/labs/day03/incident-analysis.md)
 - [Server Command Reference](week03-linux-server/server-commands.md)
+
+## Week04 - Azure Infrastructure
+
+### 학습 현황
+
+| Day | Topic | Status |
+|---|---|---|
+| 01 | Azure Fundamentals | 완료 |
+| 02 | Azure Networking | 예정 |
+| 03 | Virtual Machine | 예정 |
+| 04 | Network Security | 예정 |
+| 05 | Server Deployment | 예정 |
+| 06 | Infrastructure Operations | 예정 |
+| 07 | Review & Cleanup | 예정 |
+
+### 학습 자료
+
+- [Day01 - Azure Fundamentals](week04-azure-infrastructure/day01-azure-fundamentals.md)
+- [Azure CLI Commands](week04-azure-infrastructure/azure-commands.md)
+- [Troubleshooting Records](week04-azure-infrastructure/troubleshooting.md)
