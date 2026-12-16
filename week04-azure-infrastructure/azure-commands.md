@@ -152,3 +152,50 @@ Device Code 인증은 Tenant의 보안 정책에 의해 제한될 수 있다.
 - 전체 IP: 2의 호스트 비트 제곱
 - 일반적인 IPv4 Subnet 가용 IP: 전체 IP - 2
 - Azure Subnet 가용 IP: 전체 IP - 5
+## Day03 - Azure Network Security Group
+
+### NSG 관리 명령어
+
+| 명령어 | 설명 |
+|---|---|
+| az network nsg create | NSG 생성 |
+| az network nsg list | NSG 목록 조회 |
+| az network nsg show | NSG 상세 정보 조회 |
+| az network nsg rule create | 보안 규칙 생성 |
+| az network nsg rule list | 사용자 정의 보안 규칙 조회 |
+| az network nsg rule show | 개별 보안 규칙 조회 |
+| az network nsg rule update | 보안 규칙 수정 |
+| az network nsg rule delete | 보안 규칙 삭제 |
+| az network vnet subnet update | Subnet 구성 변경 및 NSG 연결 |
+
+### 주요 보안 규칙 옵션
+
+| 옵션 | 설명 |
+|---|---|
+| --nsg-name | 대상 NSG 이름 |
+| --priority | 규칙 적용 우선순위 |
+| --direction | Inbound 또는 Outbound |
+| --access | Allow 또는 Deny |
+| --protocol | TCP, UDP 등 프로토콜 |
+| --source-address-prefixes | 출발지 주소 범위 |
+| --source-port-ranges | 출발지 포트 범위 |
+| --destination-address-prefixes | 목적지 주소 범위 |
+| --destination-port-ranges | 목적지 포트 범위 |
+| --network-security-group | Subnet에 연결할 NSG |
+
+### Azure CLI 데이터 처리
+
+| 문법 | 설명 |
+|---|---|
+| length(@) | 조회 결과 개수 계산 |
+| sort_by(@,&priority) | 우선순위 기준 정렬 |
+| defaultSecurityRules[] | 기본 보안 규칙 조회 |
+| networkSecurityGroup.id | 연결된 NSG 리소스 ID 조회 |
+
+### 핵심 운영 원칙
+
+- 낮은 Priority 숫자가 높은 우선순위를 의미한다.
+- 서비스에 필요한 포트만 허용한다.
+- 출발지 주소 범위를 필요한 대상으로 제한한다.
+- NSG 연결 상태를 별도로 검증한다.
+- 보안 정책 구성 검증과 실제 통신 검증을 구분한다.

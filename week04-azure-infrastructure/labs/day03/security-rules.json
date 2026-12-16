@@ -1,0 +1,32 @@
+[
+  {
+    "Access": "Allow",
+    "Destination": "10.10.1.0/24",
+    "Direction": "Inbound",
+    "Name": "Allow-SSH-Internal",
+    "Port": "22",
+    "Priority": 100,
+    "Protocol": "Tcp",
+    "Source": "10.10.0.0/16"
+  },
+  {
+    "Access": "Allow",
+    "Destination": "10.10.1.0/24",
+    "Direction": "Inbound",
+    "Name": "Allow-HTTP-Internal",
+    "Port": "80",
+    "Priority": 110,
+    "Protocol": "Tcp",
+    "Source": "10.10.0.0/16"
+  },
+  {
+    "Access": "Deny",
+    "Destination": "*",
+    "Direction": "Inbound",
+    "Name": "Deny-Other-Inbound",
+    "Port": "*",
+    "Priority": 400,
+    "Protocol": "*",
+    "Source": "*"
+  }
+]

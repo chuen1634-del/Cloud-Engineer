@@ -263,8 +263,8 @@ bash verify.sh "$RESTORE_TARGET"
 |---|---|---|
 | 01 | Azure Fundamentals | 완료 |
 | 02 | Azure Networking | 완료 |
-| 03 | Virtual Machine | 예정 |
-| 04 | Network Security | 예정 |
+| 03 | Network Security (NSG) | 완료 |
+| 04 | Virtual Machine | 예정 |
 | 05 | Server Deployment | 예정 |
 | 06 | Infrastructure Operations | 예정 |
 | 07 | Review & Cleanup | 예정 |
@@ -273,5 +273,6 @@ bash verify.sh "$RESTORE_TARGET"
 
 - [Day01 - Azure Fundamentals](week04-azure-infrastructure/day01-azure-fundamentals.md)
 - [Day 02 - Azure Virtual Network 및 Subnet](week04-azure-infrastructure/day02-azure-networking.md)
+- [Day 03 - Azure Network Security Group](week04-azure-infrastructure/day03-network-security-group.md)
 - [Azure CLI Commands](week04-azure-infrastructure/azure-commands.md)
 - [Troubleshooting Records](week04-azure-infrastructure/troubleshooting.md)

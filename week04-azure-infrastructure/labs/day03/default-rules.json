@@ -1,0 +1,38 @@
+[
+  {
+    "Access": "Allow",
+    "Direction": "Inbound",
+    "Name": "AllowVnetInBound",
+    "Priority": 65000
+  },
+  {
+    "Access": "Allow",
+    "Direction": "Inbound",
+    "Name": "AllowAzureLoadBalancerInBound",
+    "Priority": 65001
+  },
+  {
+    "Access": "Deny",
+    "Direction": "Inbound",
+    "Name": "DenyAllInBound",
+    "Priority": 65500
+  },
+  {
+    "Access": "Allow",
+    "Direction": "Outbound",
+    "Name": "AllowVnetOutBound",
+    "Priority": 65000
+  },
+  {
+    "Access": "Allow",
+    "Direction": "Outbound",
+    "Name": "AllowInternetOutBound",
+    "Priority": 65001
+  },
+  {
+    "Access": "Deny",
+    "Direction": "Outbound",
+    "Name": "DenyAllOutBound",
+    "Priority": 65500
+  }
+]
