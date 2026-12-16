@@ -1,0 +1,7 @@
+{
+  "AddressPrefix": "10.10.1.0/24",
+  "DefaultOutboundAccess": null,
+  "Name": "snet-server-dev",
+  "PrivateEndpointPolicies": "Disabled",
+  "State": "Succeeded"
+}

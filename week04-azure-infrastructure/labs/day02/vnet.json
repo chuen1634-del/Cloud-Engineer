@@ -1,0 +1,15 @@
+{
+  "AddressSpace": [
+    "10.10.0.0/16"
+  ],
+  "DNS": null,
+  "Location": "koreacentral",
+  "Name": "vnet-cloud-lab-dev",
+  "State": "Succeeded",
+  "Tags": {
+    "Environment": "Development",
+    "ManagedBy": "AzureCLI",
+    "Project": "CloudEngineering",
+    "Purpose": "Learning"
+  }
+}

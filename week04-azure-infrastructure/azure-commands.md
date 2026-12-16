@@ -92,3 +92,63 @@ Device Code 인증은 Tenant의 보안 정책에 의해 제한될 수 있다.
 - 출력 필터링을 활용하여 불필요한 계정 식별정보를 제외한다.
 - 비용 및 보안 정책을 확인한 후 과금 대상 리소스를 생성한다.
 
+## Day02 - Azure Virtual Network and Subnet
+
+### Resource Provider 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az provider list | Provider 목록 조회 |
+| az provider show --namespace Microsoft.Network | Network Provider 상태 조회 |
+| az provider register --namespace Microsoft.Network --wait | Provider 등록 및 완료 대기 |
+
+### Virtual Network 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az network vnet list | VNet 목록 조회 |
+| az network vnet create | VNet 생성 |
+| az network vnet show | VNet 상세 정보 조회 |
+| az network vnet check-ip-address | IP 주소 할당 가능 여부 확인 |
+
+### Subnet 관리
+
+| 명령어 | 설명 |
+|---|---|
+| az network vnet subnet list | Subnet 목록 조회 |
+| az network vnet subnet create | Subnet 생성 |
+| az network vnet subnet show | Subnet 상세 정보 조회 |
+
+### 네트워크 주소 분석
+
+| Python 문법 | 설명 |
+|---|---|
+| ipaddress.ip_network() | CIDR 기반 네트워크 객체 생성 |
+| network_address | 네트워크 주소 |
+| broadcast_address | 브로드캐스트 주소 |
+| netmask | 서브넷 마스크 |
+| num_addresses | 전체 IP 주소 개수 |
+| subnet_of() | 상위 네트워크에 포함되는지 확인 |
+| overlaps() | 네트워크 주소 범위 중복 검사 |
+
+### Azure CLI 주요 옵션
+
+| 옵션 | 설명 |
+|---|---|
+| --resource-group | 대상 리소스 그룹 |
+| --vnet-name | 대상 VNet 이름 |
+| --address-prefixes | 네트워크 주소 범위 |
+| --location | 리소스 배치 Region |
+| --ip-address | 검사 대상 IP |
+| --query | 필요한 결과 필터링 |
+| --output json | JSON 형식 출력 |
+| --output table | 표 형식 출력 |
+| --output tsv | 텍스트 중심 출력 |
+| --wait | 작업 완료 대기 |
+
+### 핵심 계산식
+
+- 호스트 비트: 32 - CIDR
+- 전체 IP: 2의 호스트 비트 제곱
+- 일반적인 IPv4 Subnet 가용 IP: 전체 IP - 2
+- Azure Subnet 가용 IP: 전체 IP - 5
