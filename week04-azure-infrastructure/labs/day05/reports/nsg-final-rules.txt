@@ -1,0 +1,5 @@
+Name                 Priority    Port    Access
+-------------------  ----------  ------  --------
+Allow-SSH-Internal   100         22      Allow
+Allow-HTTP-Internal  110         80      Allow
+Deny-Other-Inbound   400         *       Deny

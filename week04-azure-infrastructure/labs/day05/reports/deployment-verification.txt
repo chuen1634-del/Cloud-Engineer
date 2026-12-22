@@ -1,0 +1,27 @@
+=== DAY05 SERVER DEPLOYMENT VERIFICATION ===
+
+Evidence Type: Summary of observed lab results
+Test Date: 2026-12-22
+
+[PASS] Azure VM SSH Connection
+[PASS] Nginx Version: 1.24.0
+[PASS] Nginx Service: active
+[PASS] Nginx Startup: enabled
+[PASS] Nginx Configuration Syntax
+[PASS] TCP Port 80: LISTEN
+[PASS] HTML and JSON Deployment
+[PASS] Inventory JSON SHA-256 Integrity
+[PASS] HTML HTTP Status: 200
+[PASS] JSON HTTP Status: 200
+[PASS] Inventory Data: 5 items / 650
+[PASS] Remote Browser Access via SSH Tunnel
+[PASS] Missing File HTTP Status: 404
+[PASS] Nginx Access Log Verification
+[PASS] Temporary SSH Rule Deletion Command
+[PASS] VM Power State: Deallocated
+
+TOTAL: 16
+PASS: 16
+FAIL: 0
+
+RESULT: PASS

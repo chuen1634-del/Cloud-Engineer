@@ -243,3 +243,51 @@ ssh -i ~/.ssh/azure-inventory-dev labadmin@"$VM_IP"
 
 VM 중지와 할당 해제를 구분한다.
 할당 해제 후에도 디스크 및 Public IP 비용은 발생할 수 있다.
+
+## Day05 - Azure Server Deployment
+
+### 원격 파일 전송 및 접속
+
+| 명령어 | 설명 |
+|---|---|
+| scp -i | SSH 키 기반 파일 전송 |
+| ssh -L | Local Port Forwarding |
+| hostname | 현재 명령 실행 서버 확인 |
+| exit | 원격 접속 세션 종료 |
+
+### Nginx 설치 및 운영
+
+```bash
+sudo apt update
+sudo apt install -y nginx
+nginx -v
+systemctl is-active nginx
+systemctl is-enabled nginx
+sudo nginx -t
+```
+
+### 파일 배포 및 검증
+
+| 명령어 | 설명 |
+|---|---|
+| install -d -m 755 | 서비스 디렉터리 생성 |
+| install -m 644 | 파일 복사 및 권한 지정 |
+| sha256sum | 파일 무결성 확인 |
+| ss -tln | TCP LISTEN 포트 확인 |
+| curl -I | HTTP 응답 헤더 확인 |
+| python3 -m json.tool | JSON 구문 확인 및 출력 |
+
+### 주요 로그 경로
+
+- /var/log/nginx/access.log
+- /var/log/nginx/error.log
+
+### 장애 판단 기준
+
+| 증상 | 우선 확인 영역 |
+|---|---|
+| cannot stat | 실행 환경 및 파일 경로 |
+| Connection refused | 서비스 및 LISTEN 포트 |
+| Connection timed out | 네트워크 및 접근 제어 |
+| HTTP 404 | 요청 경로 및 파일 존재 여부 |
+| JSON Parsing Error | HTTP 응답 및 JSON 데이터 |
