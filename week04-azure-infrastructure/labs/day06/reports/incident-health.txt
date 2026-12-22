@@ -1,0 +1,11 @@
+=== AZURE SERVER HEALTH CHECK ===
+[FAIL] Nginx Service
+[FAIL] TCP Port 80
+[FAIL] HTML HTTP 200
+[FAIL] JSON HTTP 200
+[FAIL] Inventory Data: 5 items / 650
+[PASS] File Integrity
+=================================
+PASS: 1
+FAIL: 5
+TOTAL: 6

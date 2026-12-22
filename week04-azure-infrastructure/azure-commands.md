@@ -291,3 +291,48 @@ sudo nginx -t
 | Connection timed out | 네트워크 및 접근 제어 |
 | HTTP 404 | 요청 경로 및 파일 존재 여부 |
 | JSON Parsing Error | HTTP 응답 및 JSON 데이터 |
+
+## Day06 - Azure Infrastructure Operations
+
+### 시스템 및 서비스 운영
+
+| 명령어 | 설명 |
+|---|---|
+| az vm start | Azure VM 시작 |
+| az vm deallocate | Azure VM 할당 해제 |
+| systemctl status nginx | 서비스 상세 상태 확인 |
+| systemctl stop nginx | Nginx 서비스 중지 |
+| systemctl start nginx | Nginx 서비스 시작 |
+| ss -tln | TCP LISTEN 상태 확인 |
+| journalctl -u nginx | Nginx 서비스 로그 조회 |
+| cmp -s | 파일 내용 비교 |
+| diff -u | 검증 결과 차이 확인 |
+
+### Bash Script 검증
+
+```bash
+bash -n scripts/health-check.sh
+```
+
+문법 검사에 성공한 경우에만 스크립트를 실행한다.
+
+```bash
+bash -n scripts/health-check.sh && ./scripts/health-check.sh
+```
+
+### Health Check 종료 코드 설계
+
+| Exit Code | 의미 |
+|---|---|
+| 0 | HEALTHY |
+| 1 | UNHEALTHY |
+
+실습 중 발생한 Bash 문법 오류의 종료 코드는 2였다.
+
+### 핵심 운영 원칙
+
+- VM 실행 상태와 애플리케이션 상태를 구분한다.
+- 서비스, 포트, HTTP 응답, 업무 데이터를 종합 확인한다.
+- 스크립트 문법 검사와 기능 검사를 구분한다.
+- 복구 이후 정상 상태와 비교한다.
+- 최초 실패 증빙을 보존한다.

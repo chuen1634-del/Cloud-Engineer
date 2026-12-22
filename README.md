@@ -266,7 +266,7 @@ bash verify.sh "$RESTORE_TARGET"
 | 03 | Network Security (NSG) | 완료 |
 | 04 | Virtual Machine | 완료 |
 | 05 | Server Deployment | 완료 |
-| 06 | Infrastructure Operations | 예정 |
+| 06 | Infrastructure Operations | 완료 |
 | 07 | Review & Cleanup | 예정 |
 
 ### 학습 자료
@@ -276,5 +276,6 @@ bash verify.sh "$RESTORE_TARGET"
 - [Day 03 - Azure Network Security Group](week04-azure-infrastructure/day03-network-security-group.md)
 - [Day 04 - Azure Virtual Machine](week04-azure-infrastructure/day04-azure-virtual-machine.md)
 - [Day 05 - Server Deployment](week04-azure-infrastructure/day05-server-deployment.md)
+- [Day 06 - Infrastructure Operations](week04-azure-infrastructure/day06-infrastructure-operations.md)
 - [Azure CLI Commands](week04-azure-infrastructure/azure-commands.md)
 - [Troubleshooting Records](week04-azure-infrastructure/troubleshooting.md)
