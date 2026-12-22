@@ -264,7 +264,7 @@ bash verify.sh "$RESTORE_TARGET"
 | 01 | Azure Fundamentals | 완료 |
 | 02 | Azure Networking | 완료 |
 | 03 | Network Security (NSG) | 완료 |
-| 04 | Virtual Machine | 예정 |
+| 04 | Virtual Machine | 완료 |
 | 05 | Server Deployment | 예정 |
 | 06 | Infrastructure Operations | 예정 |
 | 07 | Review & Cleanup | 예정 |

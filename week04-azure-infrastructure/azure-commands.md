@@ -199,3 +199,47 @@ Device Code 인증은 Tenant의 보안 정책에 의해 제한될 수 있다.
 - 출발지 주소 범위를 필요한 대상으로 제한한다.
 - NSG 연결 상태를 별도로 검증한다.
 - 보안 정책 구성 검증과 실제 통신 검증을 구분한다.
+
+## Day04 - Azure Virtual Machine
+
+### SSH 인증키 및 파일 권한
+
+```bash
+ssh-keygen -t rsa -b 3072 -f ~/.ssh/azure-inventory-dev
+ssh-keygen -lf ~/.ssh/azure-inventory-dev.pub
+stat -c '%a' ~/.ssh/azure-inventory-dev
+```
+
+### Azure VM 관리
+
+| 명령어 | 용도 |
+|---|---|
+| az vm list-skus | VM 사양 및 사용 제한 확인 |
+| az vm list-usage | 지역별 VM 할당량 확인 |
+| az vm create | VM 생성 |
+| az vm show | VM 구성 확인 |
+| az vm list --show-details | VM 실행 상태 확인 |
+| az vm run-command invoke | VM 내부 명령 실행 |
+| az vm start | VM 시작 |
+| az vm stop | VM 중지 |
+| az vm deallocate | VM 할당 해제 |
+
+### SSH 원격 접속
+
+```bash
+ssh -i ~/.ssh/azure-inventory-dev labadmin@"$VM_IP"
+```
+
+### SSH 접속 장애 판단
+
+| 결과 | 우선 확인 영역 |
+|---|---|
+| Connection timed out | NSG, Routing, 방화벽 |
+| Connection refused | SSH 서비스 및 포트 상태 |
+| Permission denied | 계정 및 인증키 |
+| Fingerprint mismatch | 서버 신원 및 키 변경 여부 |
+
+### 비용 관리
+
+VM 중지와 할당 해제를 구분한다.
+할당 해제 후에도 디스크 및 Public IP 비용은 발생할 수 있다.

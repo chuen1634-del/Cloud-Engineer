@@ -1,0 +1,8 @@
+Name                   Type                                     Location
+---------------------  ---------------------------------------  ------------
+vnet-cloud-lab-dev     Microsoft.Network/virtualNetworks        koreacentral
+nsg-server-dev         Microsoft.Network/networkSecurityGroups  koreacentral
+pip-inventory-dev      Microsoft.Network/publicIPAddresses      koreacentral
+vm-inventory-devVMNic  Microsoft.Network/networkInterfaces      koreacentral
+vm-inventory-dev       Microsoft.Compute/virtualMachines        koreacentral
+disk-inventory-dev     Microsoft.Compute/disks                  koreacentral

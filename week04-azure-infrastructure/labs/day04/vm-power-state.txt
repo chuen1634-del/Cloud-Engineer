@@ -1,0 +1,3 @@
+Name              PowerState
+----------------  --------------
+vm-inventory-dev  VM deallocated

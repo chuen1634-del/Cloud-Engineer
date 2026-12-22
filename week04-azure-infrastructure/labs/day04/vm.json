@@ -1,0 +1,9 @@
+{
+  "DiskSize": null,
+  "Location": "koreacentral",
+  "Name": "vm-inventory-dev",
+  "OSType": "Linux",
+  "Size": "Standard_B2ls_v2",
+  "State": "Succeeded",
+  "StorageType": null
+}
